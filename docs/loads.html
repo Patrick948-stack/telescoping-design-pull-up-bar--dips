@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Load calculator: folding pull-up station</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#121417;--g:#1e2229;--o:#ff6b00;--t:#f3f4f6;--m:#9ca3af;--c:#5cc8ff}
+*{box-sizing:border-box}body{margin:0;color:var(--t);font:17px/1.5 system-ui,sans-serif;background:var(--bg) linear-gradient(var(--g) 1px,transparent 1px) 0 0/40px 40px;background-image:linear-gradient(var(--g) 1px,transparent 1px),linear-gradient(90deg,var(--g) 1px,transparent 1px)}
+main{max-width:1080px;margin:auto;padding:32px 20px 48px}h1{font-size:30px;line-height:1.2;margin:0 0 8px;border-left:6px solid var(--o);padding-left:16px}p{margin:0;color:var(--m);max-width:62ch}a{color:var(--c)}
+.w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin:24px 0}@media(max-width:760px){.w{grid-template-columns:minmax(0,1fr)}}
+svg{width:100%;height:auto;display:block}label{display:flex;justify-content:space-between;margin-top:14px;font-weight:600}output,.v,.f{font-family:ui-monospace,Menlo,Consolas,monospace}
+input{width:100%;height:36px;accent-color:var(--o);margin:0}:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.r{border-top:1px solid #39404a;padding:12px 0}.r:first-of-type{margin-top:22px}.r b{display:flex;justify-content:space-between;gap:12px}.v{color:var(--o);white-space:nowrap}.f{color:var(--m);font-size:14px;overflow-wrap:anywhere}
+</style></head><body><main>
+<h1>Load calculator</h1>
+<p>Move the sliders and watch the forces change. These are the same hand checks as drawing FPS-008. They are estimates for a design nobody has built or tested, so they don't tell you it's safe.</p>
+<div class="w"><svg viewBox="0 0 520 500" role="img" aria-label="Free-body diagram of the station with live forces" id="d"></svg>
+<div><label for="m">Person <output id="mo"></output></label><input id="m" type="range" min="40" max="130" value="130">
+<label for="k">Load on the bar, in body weights <output id="ko"></output></label><input id="k" type="range" min="0" max="2.5" step="0.1" value="2">
+<div id="r"></div></div></div>
+<p><a href="./">Open the 3D model</a> &nbsp; <a href="https://github.com/Patrick948-stack/telescoping-design-pull-up-bar--dips">Back to the project</a></p>
+</main><script>
+// Same formulas and sizes as analysis/hand_checks.py. Units: N, mm, MPa.
+const $=i=>document.getElementById(i),g=9.81,F=25.36*g,H=2200,HALF=945,SPAN=611,D=38.1,d=D-2*2.413,I=Math.PI/64*(D**4-d**4),SIDE=Math.hypot(945-330,978.8-108.7),UP=2095.6;
+const n=x=>Math.round(x).toLocaleString('en-US');
+function run(){const m=+$('m').value,k=+$('k').value,W=m*g,P=k*W,R=(P+F)/4,B=Math.min(k,1)*W,tip=(B+F)*HALF/H,M=P*SPAN/4,s=M*(D/2)/I,push=R*Math.hypot(1,SIDE/UP),pull=R*SIDE/UP;
+$('mo').textContent=m+' kg';$('ko').textContent=k.toFixed(1)+' ×';
+const rows=[['Sideways pull that tips it',n(tip)+' N',`(${n(B)} + ${n(F)}) × ${HALF} / ${H}, counting one body weight at most`],['Bar stress',n(s)+' MPa',`M = ${n(P)} × ${SPAN} / 4 = ${n(M/1000)} N·m`],['Safety factor of the bar',s?(435/s>20?'over 20':(435/s).toFixed(2)):'no load',`435 MPa / ${n(s)} MPa, my target is 2`],['Floor force at each foot',n(R)+' N',`(${n(P)} + ${n(F)}) / 4`],['Push along each leg',n(push)+' N',`leg leans ${(Math.atan(SIDE/UP)*180/Math.PI).toFixed(1)}° from vertical`],['Inward pull needed at each foot',n(pull)+' N','the foot strap provides it, floor grip ignored']];
+$('r').innerHTML=rows.map(r=>`<div class="r"><b>${r[0]}<span class="v">${r[1]}</span></b><div class="f">${r[2]}</div></div>`).join('');
+const a=(x,y,l,u,c)=>l<3?'':`<path d="M${x} ${y-u*l}V${y-u*9}" stroke="${c}" stroke-width="4"/><path d="M${x-9} ${y-u*13}h18L${x} ${y}z" fill="${c}"/>`,t=(x,y,s,c='#f3f4f6',e='middle')=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="${e}" font-size="18" font-family="ui-monospace,Menlo,Consolas,monospace">${s}</text>`;
+const lp=P?18+P/60:0,lf=14+R/22,lh=16+tip/22;
+$('d').innerHTML=`<path d="M40 412H480" stroke="#9ca3af" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-width="7"><path d="M208 112L105 408M312 112L415 408" stroke="#ff6b00"/><path d="M105 408H415" stroke="#5cc8ff" stroke-width="4"/><path d="M200 108H320" stroke="#c3cad3" stroke-width="9"/></g>`
++a(260,102,lp,1,'#f3f4f6')+(P?t(260,Math.max(16,102-lp-8),n(P)+' N'):t(260,90,'no load','#9ca3af'))
++`<path d="M${322} 108H${322+lh}" stroke="#5cc8ff" stroke-width="4"/><path d="M${322+lh} 98v20l14 -10z" fill="#5cc8ff"/>`+t(330,82,'tips at '+n(tip)+' N','#5cc8ff','start')
++a(105,418,lf,-1,'#f3f4f6')+a(415,418,lf,-1,'#f3f4f6')+t(118,470,n(2*R)+' N',undefined,'start')+t(402,470,n(2*R)+' N',undefined,'end')+t(260,398,'foot strap','#5cc8ff')+t(260,494,'two feet on each side','#9ca3af')}
+$('m').oninput=$('k').oninput=run;run();
+</script></body></html>
