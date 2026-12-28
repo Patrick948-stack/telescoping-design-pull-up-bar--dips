@@ -8,7 +8,7 @@ That question turned into this project.
 
 > **This is a design, not a finished product.** Nothing has been built or loaded yet. Every number here is an estimate from a computer model or a hand calculation. Please don't build it or hang on it. A qualified engineer needs to check it first.
 
-**See it in 3D:** [turn it around and fold it yourself](https://YOUR-USERNAME.github.io/YOUR-REPO/), or open the [set-up](model/station_open.stl) or [folded](model/station_folded.stl) model right here on GitHub.
+**See it in 3D:** [turn it around and fold it yourself](https://patrick948-stack.github.io/telescoping-design-pull-up-bar--dips/), or open the [set-up](model/station_open.stl) or [folded](model/station_folded.stl) model right here on GitHub.
 
 ## What it is
 
