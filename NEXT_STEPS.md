@@ -256,7 +256,9 @@ For these I need a lab, someone who runs it, and a safe place to load things. I 
 - [ ] Get a fresh safety review of version 4 with its latest fixes
 - [ ] Change the hub plates to thicknesses I can buy, then run the hub test again
 - [ ] Round the inside corners on the collars and dip arms so they can be milled
-- [ ] Draw the collars, dip arms and foot fittings, so a shop can quote them
+- [x] Draw the collars, dip arms and foot fittings, so a shop can quote them (drawings revision B)
+- [ ] Move one lock screw hole on each lock face of leg tube 4. It lands in the tube's corner
+- [ ] Add the threaded M8 hole for the rubber foot to the foot fitting. It isn't in the 3D model yet
 - [ ] Decide the weld sizes on the hub, with help from someone who knows welding
 - [ ] Find real spring locks to buy, then match the screw holes to them
 - [ ] Make it impossible to set two legs to different heights
@@ -268,6 +270,10 @@ For these I need a lab, someone who runs it, and a safe place to load things. I 
 ## Part 4: Skills to learn
 
 - [ ] **CAD.** Model the bar, the foot tube and the hub again from scratch, using only the drawings. If I can't, the drawings are missing something
+  - [x] Dip bar, in Onshape. Mine weighs 0.634 kg and the drawing says 0.63. I mixed up two dimensions on the first try, and the weight check caught it. I also found that the drawing had no hole sizes
+  - [ ] Pull-up bar
+  - [ ] Foot tube
+  - [ ] Hub
 - [ ] **Engineering drawings.** Redraw one sheet myself and compare it with the one here
 - [ ] **Ansys Mechanical.** Finish the [stress analysis track](https://innovationspace.ansys.com/courses/learning-track/stress-analysis-using-ansys-mechanical/)
 - [ ] **Python for structures.** Put my frame model from test 5 in this repo

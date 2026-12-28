@@ -94,7 +94,7 @@ They have a [help request form](https://forms.gle/8cWgxQd19RFjR8aR7) that covers
 A quote is free, so I'd get them early. They also show me which part is too hard to make.
 
 1. **Send one part at a time, not the whole assembly.** The files are in [model/parts](model/parts).
-2. **Send a 3D file (STEP) and a drawing (PDF).** The drawing says which sizes really matter. Without it, a shop uses its own standard tolerances. I still need drawings for the collars, arms and foot fittings.
+2. **Send a 3D file (STEP) and a drawing (PDF).** The drawing says which sizes really matter. Without it, a shop uses its own standard tolerances.
 3. **For flat plates, send a DXF.** That's a flat 2D outline. I'll make them after I settle the plate thickness.
 4. **Ask for prices on 1, 2 and 4 pieces.** Setup is a big part of the cost, so extra pieces are often much cheaper.
 5. **Compare at least three quotes**, with shipping and any import tax included.
@@ -105,7 +105,7 @@ A quote is free, so I'd get them early. They also show me which part is too hard
 | Milled aluminum parts | [Xometry](https://www.xometry.com/capabilities/cnc-machining-service/), [eMachineShop](https://www.emachineshop.com/), [PCBWay](https://www.pcbway.com/rapid-prototyping/cnc-machining/) or [Craftcloud](https://craftcloud3d.com/) |
 | Tube, bolts and pins | A metal supplier, or McMaster-Carr, which also has 3D models of many parts |
 
-The collar and dip arm files show one hand only. Each needs two like the file and two mirrored, so I have to say that in the order.
+The collars and dip arms come in two versions, A and B, for opposite legs. I need two of each, and each has its own file.
 
 ## Welding the hubs
 
