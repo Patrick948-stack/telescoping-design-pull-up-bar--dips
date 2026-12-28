@@ -40,6 +40,15 @@ It's a frame that stands on its own, with a bar for pull-ups and two bars for di
 | **Designed for** | Strict pull-ups and dips, up to a 130 kg person |
 | **Not for** | Kipping, swinging or muscle-ups |
 
+### What it could look like once it's made
+
+| Set up | Folded |
+|:---:|:---:|
+| <img alt="AI-generated picture of the finished station, set up" src="images/readme/concept-open-ai.jpg" height="300"> | <img alt="AI-generated picture of the finished station, folded" src="images/readme/concept-folded-ai.jpg" width="420"> |
+
+> [!NOTE]
+> **These two pictures were generated with AI.** They aren't photos, and nothing has been built. They're only here to show what the design could look like once it's manufactured. Some details are wrong: the set-up picture has round legs and solid bars on the floor, but the design has square legs and a strap. For the real shapes, use the 3D model and the [drawings](#drawings).
+
 ### Spin a part right here
 
 This is the *hub*, the part that joins the bar to two legs. Every load passes through it. Drag to turn it, scroll to zoom. To turn and fold the whole station, open the [full 3D model](https://patrick948-stack.github.io/telescoping-design-pull-up-bar--dips/).
