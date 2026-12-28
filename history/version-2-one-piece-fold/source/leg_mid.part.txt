@@ -1,0 +1,26 @@
+partdown 3
+part "Leg, middle tube" {
+  material "6061-T6"
+  color "#c9cdd2"
+  made by saw then drill
+  param length = 450 mm in 300..600 mm "Tube length"
+  param wall = 1/8 inch in 1.2..5 mm "Tube wall"
+  param overlap = 87.85 mm in 60..160 mm "Overlap with the inner tube"
+  param settings: count = 1 in 1..3 "Height settings"
+  let od = 1.75 inch
+  sketch tube_plan on xy { outline = rect(od, od, corner: 1 mm) - rect(od - 2 * wall, od - 2 * wall) }
+  tube = extrude(tube_plan, length)
+  // Its own spring button sits near the inner end
+  button_hole = hole(place(origin: [30 mm, 0, 40 mm], z: [1, 0, 0]), at: [0, 0], d: 10.2 mm)
+  // The inner tube's button pops out here, one hole for each height, 50 apart
+  snap_holes = hole(place(origin: [0, 30 mm, length - overlap + 40 mm], z: [0, 1, 0], x: [0, 0, -1]), at: plot(t, from: 0, to: 2, count: 3, at: [50 mm * min(t, settings - 1), 0]), d: 10.4 mm)
+  frame start = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame slide = place(origin: [0, 0, length - overlap], z: [0, 0, 1], x: [1, 0, 0])
+  frame mouth = place(origin: [0, 0, length], z: [0, 0, 1], x: [1, 0, 0])
+  frame button = place(origin: [0, 0, 40 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame button_back = place(origin: [0, 0, 40 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  frame plug_a = place(origin: [0, od / 2, length - overlap - 10 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame plug_b = place(origin: [0, -od / 2, length - overlap - 10 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame plug_c = place(origin: [0, od / 2, length - overlap - 60 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame plug_d = place(origin: [0, -od / 2, length - overlap - 60 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

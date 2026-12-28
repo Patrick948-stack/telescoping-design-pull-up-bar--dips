@@ -1,0 +1,77 @@
+partdown 3
+part "Apex head" {
+  material "6061-T6"
+  color "#e8641b"
+  made by machine then drill then coat
+  or made by print(process: "SLM"), material "AlSi10Mg" (density: 2670 kg/m3), warning "Printed aluminium is weaker than 6061-T6 and needs its own strength check"
+
+  param bar_bore = 38.4 mm in 38.2..39 mm "Bore for the pull-up bar"
+  param barrel_d = 54 mm in 50..70 mm "Barrel diameter"
+  param barrel_l = 60 mm in 50..90 mm "Barrel length"
+  param lean: ratio = 0.18 in 0.1..0.25 "Sideways lean of the legs"
+  param splay: ratio = 0.53118 in 0.3..0.6 "Front-to-back splay of the legs"
+  param drop = 35 mm in 30..45 mm "Bar centre to where the leg axes meet"
+  param shoulder = 75 mm in 70..90 mm "Leg axes meeting point to tube end"
+  param spigot_d = 47.6 mm in 47..47.8 mm "Spigot in the leg tube"
+  param spigot_l = 75 mm in 60..90 mm "Spigot length"
+  param button_at = 53.35 mm in 30..60 mm "Shoulder to snap button"
+
+  // The two leg axes, square to one pin direction
+  frame rear_axis = place(origin: [0, 0, -drop], z: [-lean, splay, -1], x: [-1, 0, lean])
+  frame front_axis = place(origin: [0, 0, -drop], z: [-lean, -splay, -1], x: [-1, 0, lean])
+
+  // The necks start higher up, so that they run right into the barrel
+  frame rear_root = place(origin: [lean * 20 mm, -splay * 20 mm, 20 mm - drop], z: [-lean, splay, -1], x: [-1, 0, lean])
+  frame front_root = place(origin: [lean * 20 mm, splay * 20 mm, 20 mm - drop], z: [-lean, -splay, -1], x: [-1, 0, lean])
+
+  // Slides along the bar when the frame changes between pull-ups and dips
+  sketch barrel_plan on yz { ring = circle(d: barrel_d) }
+  barrel = extrude(barrel_plan, barrel_l, both: true)
+
+  // Shoulders that the leg tubes push against
+  sketch rear_neck_plan on rear_root { disc = circle(d: 53 mm) }
+  rear_neck = extrude(rear_neck_plan, shoulder + 20 mm * sqrt(1 + lean * lean + splay * splay))
+  sketch front_neck_plan on front_root { disc = circle(d: 53 mm) }
+  front_neck = extrude(front_neck_plan, shoulder + 20 mm * sqrt(1 + lean * lean + splay * splay))
+
+  // Fills the crotch, where opening the legs bends the head most
+  sketch web_plan on yz { web = polygon([[-32 mm, -92 mm], [32 mm, -92 mm], [22 mm, -15 mm], [-22 mm, -15 mm]], corner: 4 mm) }
+  web = extrude(web_plan, 12 mm, both: true)
+
+  // Spigots inside the top leg tubes
+  sketch rear_spigot_plan on rear_neck.end at [0, 0, -drop] { disc = circle(d: spigot_d) }
+  rear_spigot = extrude(rear_spigot_plan, spigot_l)
+  sketch front_spigot_plan on front_neck.end at [0, 0, -drop] { disc = circle(d: spigot_d) }
+  front_spigot = extrude(front_spigot_plan, spigot_l)
+  lead_in = chamfer(edges(rear_spigot.end + front_spigot.end), 2 mm)
+
+  // Bored out to save weight
+  sketch rear_core_plan on rear_spigot.end at [0, 0, -drop] { disc = circle(d: 38 mm) }
+  rear_core = cut(rear_core_plan, depth: spigot_l + 45 mm)
+  sketch front_core_plan on front_spigot.end at [0, 0, -drop] { disc = circle(d: 38 mm) }
+  front_core = cut(front_core_plan, depth: spigot_l + 45 mm)
+
+  // The pull-up bar runs through here
+  sketch bore_plan on yz { disc = circle(d: bar_bore) }
+  bore = cut(bore_plan)
+  bore_rims = chamfer(edges(bore.walls, barrel.start + barrel.end), 1 mm)
+  barrel_rims = chamfer(edges(barrel.sides, barrel.start + barrel.end), 2 mm)
+
+  // Locks the head to the bar
+  frame pin_side = place(origin: [0, -barrel_d / 2, 0], z: [0, -1, 0], x: [1, 0, 0])
+  bar_pin_hole = hole(pin_side, at: [0, 0], d: 8.1 mm)
+
+  // Snap buttons on the outer side of each spigot
+  frame rear_button_mid = place(origin: [-lean * (shoulder + button_at) / sqrt(1 + lean * lean + splay * splay), splay * (shoulder + button_at) / sqrt(1 + lean * lean + splay * splay), -drop - (shoulder + button_at) / sqrt(1 + lean * lean + splay * splay)], z: [-1, 0, lean], x: [0, 1, 0])
+  frame front_button_mid = place(origin: [-lean * (shoulder + button_at) / sqrt(1 + lean * lean + splay * splay), -splay * (shoulder + button_at) / sqrt(1 + lean * lean + splay * splay), -drop - (shoulder + button_at) / sqrt(1 + lean * lean + splay * splay)], z: [-1, 0, lean], x: [0, 1, 0])
+  rear_button = hole(rear_button_mid, at: [0, 0], d: 8.1 mm, depth: 2 mm)
+  front_button = hole(front_button_mid, at: [0, 0], d: 8.1 mm, depth: 2 mm)
+
+  frame rear_snap = place(origin: [-lean * (shoulder + button_at) / sqrt(1 + lean * lean + splay * splay), splay * (shoulder + button_at) / sqrt(1 + lean * lean + splay * splay), -drop - (shoulder + button_at) / sqrt(1 + lean * lean + splay * splay)], z: [-1, 0, lean], x: [0, 1, 0])
+  frame front_snap = place(origin: [-lean * (shoulder + button_at) / sqrt(1 + lean * lean + splay * splay), -splay * (shoulder + button_at) / sqrt(1 + lean * lean + splay * splay), -drop - (shoulder + button_at) / sqrt(1 + lean * lean + splay * splay)], z: [-1, 0, lean], x: [0, 1, 0])
+  frame bar_pin = place(origin: [0, -barrel_d / 2, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame bar_pin_back = place(origin: [0, barrel_d / 2, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame bar_seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame rear_leg = place(origin: [-lean * shoulder / sqrt(1 + lean * lean + splay * splay), splay * shoulder / sqrt(1 + lean * lean + splay * splay), -drop - shoulder / sqrt(1 + lean * lean + splay * splay)], z: [-lean, splay, -1], x: [-1, 0, lean])
+  frame front_leg = place(origin: [-lean * shoulder / sqrt(1 + lean * lean + splay * splay), -splay * shoulder / sqrt(1 + lean * lean + splay * splay), -drop - shoulder / sqrt(1 + lean * lean + splay * splay)], z: [-lean, -splay, -1], x: [-1, 0, lean])
+}

@@ -1,0 +1,35 @@
+partdown 3
+part "Telescoping tube" {
+  material "6061-T6"
+  color "#b9bec4"
+  made by saw then drill then grind
+  or made by machine, material "7075-T6"
+
+  param od = 2 inch in 1.25..2 inch "Outside diameter"
+  param wall = 0.058 inch in 0.049..0.065 inch "Wall"
+  param length = 545 mm in 400..545 mm "Length"
+  param top_pin = 53.338 mm in 30..120 mm "Top end to lock hole"
+  param pin_at = 53.338 mm in 30..120 mm "Lower end to lock hole"
+  param top_hole = 8.1 mm in 8..10 mm "Top lock hole"
+  param end_hole = 8.1 mm in 8..10 mm "Lower lock hole"
+  param top_turn = 0 deg in -90..90 deg "Top lock hole, turned round the tube"
+  param end_turn = 0 deg in -90..90 deg "Lower lock hole, turned round the tube"
+  param overlap = 106.7 mm in 80..400 mm "Overlap with the next tube"
+
+  // Drawn from its top end, running along +Z
+  sketch section on xy { ring = circle(d: od) - circle(d: od - 2 * wall) }
+  tube = extrude(section, length)
+
+  // why: beside the dip bars the lock pin is thicker, and sits nearer the top of the thinner tube, where that bends less
+  // Each lock hole goes through both walls, on the side that bends least there. At the second joint that is front to back
+  frame top_side = place(origin: [od / 2 * cos(top_turn), od / 2 * sin(top_turn), top_pin], z: [cos(top_turn), sin(top_turn), 0], x: [-sin(top_turn), cos(top_turn), 0])
+  top_lock = hole(top_side, at: [0, 0], d: top_hole)
+  frame end_side = place(origin: [od / 2 * cos(end_turn), od / 2 * sin(end_turn), length - pin_at], z: [cos(end_turn), sin(end_turn), 0], x: [-sin(end_turn), cos(end_turn), 0])
+  end_lock = hole(end_side, at: [0, 0], d: end_hole)
+
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame next = place(origin: [0, 0, length - overlap], z: [0, 0, 1], x: [1, 0, 0])
+  frame end = place(origin: [0, 0, length], z: [0, 0, 1], x: [1, 0, 0])
+  frame lock_axis = place(origin: [0, 0, length - pin_at], z: [1, 0, 0], x: [0, 0, 1])
+  frame lock = place(origin: [od / 2 * cos(end_turn), od / 2 * sin(end_turn), length - pin_at], z: [cos(end_turn), sin(end_turn), 0], x: [0, 0, 1])
+}

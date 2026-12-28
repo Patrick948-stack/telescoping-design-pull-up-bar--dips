@@ -1,0 +1,14 @@
+partdown 3
+part "Set screw" {
+  material "304 stainless"
+  color "#cfd3d6"
+  bought
+  designation "ISO 4026 M4 x 4 set screw, with threadlocker"
+
+  // Sits just below the tube's surface, and clear of the foot inside
+  sketch plan on xy(14.7 mm) { disc = circle(d: 4 mm) }
+  body = extrude(plan, 4 mm)
+  sketch hex_plan on body.end { hex = ngon(6, across: 2 mm) }
+  hex = cut(hex_plan, depth: 2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

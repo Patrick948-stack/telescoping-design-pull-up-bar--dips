@@ -1,0 +1,39 @@
+partdown 3
+part "Shoulder hub" {
+  material "7075-T6"
+  color "#e8641b"
+  made by machine
+  param cheek = 24 mm in 6..30 mm "Cheek thickness"
+  param half_pitch = 117.5 mm "Leg pivots, from the middle"
+  let hx = 15.3 mm + cheek
+  // Two cheeks hold both legs, joined along the top. The room below lets the folded feet tuck in.
+  sketch side_plan on yz {
+    face = rect(2 * half_pitch, 46 mm, center: [0, 19 mm]) + polygon([[half_pitch - 23 mm, 42 mm], [half_pitch + 40 mm, 42 mm], [half_pitch + 47 mm, 32 mm], [half_pitch + 47 mm, -62 mm], [half_pitch - 19 mm, -62 mm], [half_pitch - 23 mm, -50 mm]], corner: 4 mm) + polygon([[-half_pitch + 23 mm, 42 mm], [-half_pitch - 40 mm, 42 mm], [-half_pitch - 47 mm, 32 mm], [-half_pitch - 47 mm, -62 mm], [-half_pitch + 19 mm, -62 mm], [-half_pitch + 23 mm, -50 mm]], corner: 4 mm)
+  }
+  body = extrude(side_plan, 2 * hx, both: true)
+  // Each leg turns in an open slot
+  sketch slot_plan on xy(19.5 mm) { front = rect(30.6 mm, 104 mm, center: [0, -half_pitch - 28 mm]) }
+  slot_front = cut(slot_plan, depth: 120 mm)
+  slot_back = mirror(slot_front, across: xz)
+  // The bar turns between two long lugs, on the pivot, and the latch pins lock it further in
+  sketch lug_plan on xz {
+    lugs = polygon([[-18 mm, 30 mm], [-18 mm, -4 mm], [-28 mm, -4 mm], [-28 mm, -47.69 mm], [-48.41 mm, -47.69 mm], [-101 mm, -43 mm], [-101 mm, -17 mm], [-62 mm, 30 mm]], corner: [0, 0, 0, 5 mm, 3 mm, 8 mm, 8 mm, 10 mm])
+  }
+  lugs = extrude(lug_plan, 52.8 mm, both: true)
+  sketch gap_plan on xy(60 mm) { gap = rect(120 mm, 38.8 mm, center: [-92.7 mm, 0]) }
+  lug_gap = cut(gap_plan, depth: 120 mm)
+  leg_bores = hole(place(origin: [60.0000 mm, 0, 0], z: [1.000000, 0, 0]), at: [[half_pitch, 0], [-half_pitch, 0]], d: 10.1 mm)
+  bar_bore = hole(place(origin: [-88.0000 mm, 60.0000 mm, -30.0000 mm], z: [0, 1.000000, 0]), at: [0, 0], d: 10.1 mm)
+  bar_latch_bores = hole(place(origin: [-48.4066 mm, 60.0000 mm, -35.6888 mm], z: [0, 1.000000, 0]), at: [0, 0], d: 10.4 mm)
+  front_latch_bore = hole(place(origin: [60.0000 mm, -133.7058 mm, -45.1815 mm], z: [1.000000, 0, 0]), at: [0, 0], d: 12.4 mm, depth: 50 mm)
+  rear_latch_bore = hole(place(origin: [60.0000 mm, 133.7058 mm, -45.1815 mm], z: [1.000000, 0, 0]), at: [0, 0], d: 12.4 mm, depth: 50 mm)
+  frame bar = place(origin: [-88.0000 mm, 0, -30.0000 mm], z: [0, -1.000000, 0], x: [1.000000, 0, 0])
+  frame front = place(origin: [0, -117.5000 mm, 0], z: [1.000000, 0, 0], x: [0, 0.941282, -0.337621])
+  frame rear = place(origin: [0, 117.5000 mm, 0], z: [-1.000000, 0, 0], x: [0, -0.941282, -0.337621])
+  frame front_latch = place(origin: [39.3000 mm, -133.7058 mm, -45.1815 mm], z: [1.000000, 0, 0], x: [0, 0, 1.000000])
+  frame rear_latch = place(origin: [39.3000 mm, 133.7058 mm, -45.1815 mm], z: [1.000000, 0, 0], x: [0, 0, 1.000000])
+  frame bar_latch_a = place(origin: [-48.4066 mm, -26.4000 mm, -35.6888 mm], z: [0, -1.000000, 0], x: [-0.050000, 0, 0.998750])
+  frame bar_latch_b = place(origin: [-48.4066 mm, 26.4000 mm, -35.6888 mm], z: [0, 1.000000, 0], x: [-0.050000, 0, 0.998750])
+  frame bolt_front = place(origin: [0, -117.5000 mm, 0], z: [1.000000, 0, 0], x: [0, 1.000000, 0])
+  frame bolt_rear = place(origin: [0, 117.5000 mm, 0], z: [1.000000, 0, 0], x: [0, 1.000000, 0])
+}

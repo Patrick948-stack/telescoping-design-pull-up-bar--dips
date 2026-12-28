@@ -1,0 +1,17 @@
+partdown 3
+part "Tube mouth" {
+  material "Acetal" (density: 1410 kg/m3, modulus: 2.8 GPa, yield: 60 MPa)
+  color "#e8641b"
+  made by machine
+  or made by print(process: "SLS"), material "PA12"
+  param bore = 2 inch "Bore of the tube it plugs"
+  param slider = 1.75 inch "Tube that slides through"
+  param od = 2.25 inch "Tube outside"
+  param depth = 25 mm in 10..40 mm "Depth in the tube"
+  // The inner bushing stops against this ring, so a tube can't pull right out
+  sketch ring_plan on xy(-depth) { ring = rect(bore - 0.04 mm, bore - 0.04 mm, corner: 0.8 mm) - rect(slider + 0.2 mm, slider + 0.2 mm, corner: 1.4 mm) }
+  ring = extrude(ring_plan, depth)
+  sketch rim_plan on xy { rim = rect(od, od, corner: 3 mm) - rect(slider + 0.2 mm, slider + 0.2 mm, corner: 1.4 mm) }
+  rim = extrude(rim_plan, 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

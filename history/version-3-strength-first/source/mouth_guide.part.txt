@@ -1,0 +1,14 @@
+partdown 3
+part "Mouth guide" {
+  material "Acetal" (density: 1410 kg/m3, modulus: 2.8 GPa, yield: 60 MPa)
+  color "#f2efe8"
+  made by machine
+  or made by print(process: "SLS"), material "PA12"
+  param bore = 2.125 inch "Bore that it sits in"
+  param slider = 2 inch "Tube that slides through"
+  param depth = 25 mm in 10..40 mm "Depth"
+  // It sits 20 deep, clear of the tube's edge. The slide bushing meets it, so a tube can't be pulled right out
+  sketch ring_plan on xy(-depth - 20 mm) { ring = rect(bore - 0.05 mm, bore - 0.05 mm, corner: 0.8 mm) - rect(slider + 0.2 mm, slider + 0.2 mm, corner: 1.4 mm) }
+  ring = extrude(ring_plan, depth)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1.000000], x: [1.000000, 0, 0])
+}

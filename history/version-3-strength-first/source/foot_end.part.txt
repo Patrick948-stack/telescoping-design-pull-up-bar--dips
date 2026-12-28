@@ -1,0 +1,19 @@
+partdown 3
+part "Foot fitting" {
+  material "6061-T6"
+  color "#5b6670"
+  made by machine
+  // The disc stands on the rubber. It is small and set high, so only rubber can reach the floor on a leaning leg
+  sketch disc_plan on xy { disc = circle(d: 42 mm) + rect(34 mm, 31.5 mm, center: [0, -15.75 mm]) }
+  disc = extrude(disc_plan, 8 mm)
+  sketch web_plan on xy(-10 mm) { web = rect(38 mm, 5 mm, center: [0, -29 mm]) }
+  web = extrude(web_plan, 12 mm)
+  // The straps' sewn loops pass through this closed slot, held well off the floor
+  sketch lug_plan on xy(-10 mm) { lug = rect(38 mm, 24 mm, center: [0, -38.5 mm], corner: 2 mm) - slot(from: [-11 mm, -41 mm], to: [11 mm, -41 mm], width: 7 mm) }
+  lug = extrude(lug_plan, 8 mm)
+  sketch plug_plan on xy { plug = rect(41.175 mm, 41.175 mm, corner: 1 mm) - circle(d: 16 mm) }
+  plug = extrude(plug_plan, 44 mm, down: true)
+  rivets = hole(place(origin: [40 mm, 0, 0], z: [1, 0, 0], x: [0, 0, 1]), at: [[-14 mm, 9 mm], [-30 mm, -9 mm]], d: 6.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1.000000], x: [1.000000, 0, 0])
+  frame sole = place(origin: [0, 0, 8.0000 mm], z: [0, 0, 1.000000], x: [1.000000, 0, 0])
+}

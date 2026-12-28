@@ -1,0 +1,34 @@
+partdown 3
+part "Dip arm collar" {
+  material "7075-T6"
+  color "#5b6670"
+  made by machine
+  // Wraps the third tube. The arm hangs between its two lugs and comes to rest on the stop pin
+  sketch ring_plan on xy(-50 mm) { ring = rect(48 mm, 48 mm, corner: 2 mm) - rect(38.3 mm, 38.3 mm, corner: 0.8 mm) }
+  ring = extrude(ring_plan, 50 mm)
+  sketch lug_1_plan on place(origin: [44.7131 mm, 13.7847 mm, -27.0000 mm], z: [0.5980772, -0.8014385, 0], x: [0.8014385, 0.5980772, 0]) { lug = polygon([[-41.176 mm, -20.000 mm], [18.550 mm, -24.228 mm], [23.050 mm, -23.022 mm], [44.476 mm, -15.835 mm], [47.770 mm, -12.541 mm], [48.976 mm, -8.041 mm], [47.770 mm, -3.541 mm], [44.476 mm, -0.246 mm], [-41.176 mm, 26.900 mm]]) }
+  lug_1 = extrude(lug_1_plan, 7 mm)
+  sketch lug_2_plan on place(origin: [61.1004 mm, -8.1747 mm, -27.0000 mm], z: [0.5980772, -0.8014385, 0], x: [0.8014385, 0.5980772, 0]) { lug = polygon([[-41.176 mm, -20.000 mm], [18.550 mm, -24.228 mm], [23.050 mm, -23.022 mm], [44.476 mm, -15.835 mm], [47.770 mm, -12.541 mm], [48.976 mm, -8.041 mm], [47.770 mm, -3.541 mm], [44.476 mm, -0.246 mm], [-41.176 mm, 26.900 mm]]) }
+  lug_2 = extrude(lug_2_plan, 7 mm)
+  sketch pad_plan on xy(-49 mm) { pad = rect(13 mm, 62 mm, center: [25.5 mm, -9 mm], corner: 2.5 mm) }
+  pad = extrude(pad_plan, 46 mm)
+  sketch bore_room on xy(10 mm) { room = rect(38.3 mm, 38.3 mm, corner: 0.8 mm) }
+  clear_bore = cut(bore_room, depth: 70 mm)
+  // Notches let the tube's two locks sit straight on the tube
+  sketch notch_plan on xy {
+    outer = rect(12 mm, 40 mm, center: [-24.5 mm, 2 mm])
+    side = rect(40 mm, 26 mm, center: [2 mm, -31.5 mm])
+  }
+  notches = cut(notch_plan, depth: 19 mm)
+  screws = hole(place(origin: [0, 40.0000 mm, 0], z: [0, 1.0000000, 0], x: [1.0000000, 0, 0]), at: [[0, 25.5 mm], [0, 37 mm]], d: 5.2 mm)
+  sketch pivot_plan on place(origin: [37.0577 mm, 24.0432 mm, -27.0000 mm], z: [-0.5980772, 0.8014385, 0], x: [0.8014385, 0.5980772, 0]) { bore = circle(d: 10.1 mm) }
+  pivot_bore = cut(pivot_plan, depth: 60 mm)
+  sketch stop_plan on place(origin: [69.0959 mm, 47.9518 mm, -35.0407 mm], z: [-0.5980772, 0.8014385, 0], x: [0.8014385, 0.5980772, 0]) { bore = circle(d: 10.0 mm) }
+  stop_bore = cut(stop_plan, depth: 60 mm)
+  sketch latch_plan on place(origin: [69.8668 mm, 11.0944 mm, -42.2281 mm], z: [-0.5980772, 0.8014385, 0], x: [0.8014385, 0.5980772, 0]) { bore = circle(d: 5.2 mm) }
+  latch_bore = cut(latch_plan, depth: 30 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1.0000000], x: [1.0000000, 0, 0])
+  frame turn = place(origin: [55.0000 mm, 0, -27.0000 mm], z: [0.5980772, -0.8014385, 0], x: [0.6194481, 0.4622660, -0.6345031])
+  frame stop = place(origin: [87.0382 mm, 23.9087 mm, -35.0407 mm], z: [0.5980772, -0.8014385, 0], x: [0.8014385, 0.5980772, 0])
+  frame latch = place(origin: [80.1537 mm, -2.6904 mm, -42.2281 mm], z: [0.5980772, -0.8014385, 0], x: [0.8014385, 0.5980772, 0])
+}

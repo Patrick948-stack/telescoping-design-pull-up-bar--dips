@@ -1,0 +1,13 @@
+partdown 3
+part "Knee pivot screw" {
+  material "4140 steel"
+  color "#8f969d"
+  bought
+  designation "Shoulder screw 12 mm x {grip:mm}, low head"
+  param grip = 13.9 mm in 10..24 mm "Under the head"
+  sketch plan on xy(-grip) { disc = circle(d: 12 mm) }
+  shank = extrude(plan, grip)
+  sketch head_plan on xy { disc = circle(d: 20 mm) }
+  head = extrude(head_plan, 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,28 @@
+partdown 3
+part "Twin snap latch" {
+  material "301 stainless spring" (density: 7900 kg/m3, modulus: 193 GPa, yield: 965 MPa)
+  color "#e8641b"
+  made by laser then bend
+  param reach = 50 mm in 30..110 mm "Pins to screws"
+  param pin = 10.3 mm in 5..45 mm "Pin length below the leaf"
+  sketch leaf_plan on xy { leaf = rect(reach + 26 mm, 36 mm, center: [reach / 2 + 5 mm, 0], corner: 2 mm) }
+  leaf = extrude(leaf_plan, 0.6 mm)
+  // Lift this tab to pull the pins
+  sketch tab_plan on xz { tab = polygon([[-6 mm, 0], [-7 mm, 0.6 mm], [-17 mm, 7.6 mm], [-23 mm, 7.6 mm], [-23 mm, 7 mm], [-17.3 mm, 7 mm], [-7.3 mm, 0]]) }
+  tab = extrude(tab_plan, 36 mm, both: true)
+  sketch pin_plan on xy(-pin) { pins = circle(d: 8 mm, center: [0, 9 mm]) + circle(d: 8 mm, center: [0, -9 mm]) }
+  pins = extrude(pin_plan, pin - 4 mm)
+  // Red band round each pin. It shows until the pin is fully home, then hides in the hole
+  sketch band_plan on xy(-4 mm) { bands = circle(d: 8 mm, center: [0, 9 mm]) + circle(d: 8 mm, center: [0, -9 mm]) }
+  bands = extrude(band_plan, 4 mm)
+  sketch rivet_plan on xy { rivets = circle(d: 8 mm, center: [0, 9 mm]) + circle(d: 8 mm, center: [0, -9 mm]) }
+  rivet_heads = extrude(rivet_plan, 1.6 mm)
+  color bands.sides "#d3202a"
+  pin_noses = chamfer(edges(pins.start), 1 mm)
+  // Two separate fingers, so each pin locks by itself
+  sketch slit_plan on xy(10 mm) { slit = rect(reach + 26 mm, 2 mm, center: [(reach - 6 mm) / 2 - 13 mm, 0]) }
+  slit = cut(slit_plan, depth: 11 mm)
+  sketch screw_plan on xy(0.4 mm) { heads = repeat(circle(d: 7 mm), at: [[reach + 7 mm, 12.0 mm], [reach + 7 mm, -12.0 mm]]) }
+  heads = extrude(screw_plan, 2.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1.000000], x: [1.000000, 0, 0])
+}

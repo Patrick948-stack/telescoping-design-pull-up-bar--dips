@@ -1,0 +1,50 @@
+partdown 3
+part "Leg above the knee" {
+  material "6061-T6"
+  color "#c9cdd2"
+  made by saw then machine then weld
+  or made by saw then machine then glue as "Bonded and riveted"
+  param length = 451 mm in 300..600 mm "Tube length"
+  param wall = 1/8 inch in 1.2..5 mm "Tube wall"
+  param overlap = 96 mm in 60..160 mm "Overlap with the next tube"
+  param arm_side: count = 1 in -1..1 "Side of the dip arm"
+  param pivot = 29.6 mm "Knee pivot, off the tube's middle"
+  let od = 2.25 inch
+  // The knee end is at 0, and the next tube slides out of the far end
+  sketch tube_plan on xy { outline = rect(od, od, corner: 1 mm) - rect(od - 2 * wall, od - 2 * wall) }
+  tube = extrude(tube_plan, length)
+  // A plate closes the knee end, so the two halves butt together on solid faces
+  sketch end_plan on xy { face = rect(od - 1 mm, od - 1 mm) - circle(d: 16 mm) }
+  end_plate = extrude(end_plan, 3.5 mm)
+  // The next tube's spring button pops out here
+  snap_hole = hole(place(origin: [30 mm, 0, length - overlap + 40 mm], z: [1, 0, 0]), at: [0, 0], d: 10.4 mm)
+  // Two cheeks carry the knee: a thick pad on the tube, and an outer ear that overlaps the lower half
+  sketch pad_plan on yz(od / 2 - 0.3 mm) {
+    pad = rect(54 mm, 69 mm, center: [0, 35.5 mm], corner: 2 mm) - circle(d: 29 mm, center: [pivot, 0])
+  }
+  pad_right = extrude(pad_plan, 8.1 mm)
+  sketch ear_plan on yz(od / 2 + 7.7 mm) {
+    ear = polygon([[-27 mm, 70 mm], [27 mm, 70 mm], [pivot + 13 mm, 22 mm], [pivot + 13 mm, -12 mm], [18 mm, -23 mm], [-27 mm, -23 mm]], corner: 5 mm)
+  }
+  // The ear on the dip arm's side is thicker, since only its pivot holds there
+  let ear_r = 7.65 mm + 1.35 mm * arm_side
+  let ear_l = 7.65 mm - 1.35 mm * arm_side
+  ear_right = extrude(ear_plan, ear_r)
+  pad_left = mirror(pad_right, across: yz)
+  sketch ear_left_plan on yz(-od / 2 - 7.7 mm - ear_l) {
+    ear = polygon([[-27 mm, 70 mm], [27 mm, 70 mm], [pivot + 13 mm, 22 mm], [pivot + 13 mm, -12 mm], [16 mm, -23 mm], [-27 mm, -23 mm]], corner: 5 mm)
+  }
+  ear_left = extrude(ear_left_plan, ear_l)
+  // why: the folded dip arm lies here, so on its side the ear stops short and holds only the pivot
+  sketch arm_room_plan on yz(arm_side * (od / 2 + 7.65 mm) + (arm_side - 1) * 6 mm) { room = rect(60 mm, 40 mm, center: [pivot - 10 mm - 30 mm, -19 mm]) }
+  arm_room = cut(arm_room_plan, from: -12 mm, depth: 12 mm)
+  knee_bore = hole(place(origin: [60 mm, pivot, 0], z: [1, 0, 0]), at: [0, 0], d: 12.1 mm)
+  latch_bore = hole(place(origin: [-arm_side * 60 mm, -16 mm, -13 mm], z: [-arm_side, 0, 0]), at: [0, 0], d: 10.2 mm, depth: 31.2 mm)
+  frame knee = place(origin: [0, pivot, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame slide = place(origin: [0, 0, length - overlap], z: [0, 0, 1], x: [1, 0, 0])
+  frame mouth = place(origin: [0, 0, length], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_right = place(origin: [od / 2 + 7.7 mm + ear_r, pivot, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame pin_left = place(origin: [-od / 2 - 7.7 mm - ear_l, pivot, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame latch_right = place(origin: [od / 2 + 14 mm, -16 mm, -13 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame latch_left = place(origin: [-od / 2 - 14 mm, -16 mm, -13 mm], z: [-1, 0, 0], x: [0, 1, 0])
+}

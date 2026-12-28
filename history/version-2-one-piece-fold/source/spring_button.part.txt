@@ -1,0 +1,14 @@
+partdown 3
+part "Flat spring button" {
+  material "304 stainless"
+  color "#e8641b"
+  bought
+  designation "Leaf-spring snap button, 10 mm flat-sided pin, 0.5 mm leaf"
+  param tube = 22.225 mm "Outer face of its tube"
+  param reach = 29.6 mm in 22..34 mm "Tip, from the tube's middle"
+  sketch leaf_plan on xy(tube + 0.1 mm) { leaf = rect(12 mm, 44 mm, corner: 3 mm) }
+  leaf = extrude(leaf_plan, 0.5 mm)
+  sketch pin_plan on xy(tube - 2 mm) { disc = circle(d: 10 mm) }
+  shank = extrude(pin_plan, reach - tube + 2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

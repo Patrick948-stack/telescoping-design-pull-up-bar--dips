@@ -1,0 +1,21 @@
+partdown 3
+part "Dip bar, thick tube" {
+  material "4130 steel" (density: 7850 kg/m3, modulus: 205 GPa, yield: 435 MPa)
+  color "#8f969d"
+  made by saw then machine then weld
+  param length = 455 mm in 300..600 mm "Length"
+  param od = 1.75 inch "Diameter"
+  param wall = 0.12 inch in 2..5 mm "Wall"
+  sketch tube_plan on xy(14 mm) { ring = circle(d: od) - circle(d: od - 2 * wall) }
+  tube = extrude(tube_plan, length - 14 mm)
+  // The hook drops over the arm. A spring button closes it from below.
+  sketch hook_plan on yz(-15 mm) { hook = rect(46 mm, 36 mm, center: [-3 mm, 0], corner: 8 mm) }
+  hook = extrude(hook_plan, 30 mm)
+  sketch slot_plan on yz(-30 mm) { slot = slot(from: [0, 0], to: [-60 mm, 0], width: 23.6 mm) }
+  hook_slot = cut(slot_plan)
+  pin_hole = hole(place(origin: [-60 mm, 0, length - 13 mm], z: [-1, 0, 0]), at: [0, 0], d: 10.2 mm, depth: 50 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lock = place(origin: [-od / 2, 0, length - 13 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame hook_frame = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
+  frame tube_out = place(origin: [0, 0, 388.936 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

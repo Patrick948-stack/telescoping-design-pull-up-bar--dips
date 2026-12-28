@@ -1,0 +1,10 @@
+partdown 3
+part "Rubber foot" {
+  material "Natural rubber" (density: 1100 kg/m3)
+  color "#2e3338"
+  bought
+  designation "Domed rubber foot, 44 mm, 60A, on an M8 stud that screws in and out 10 mm to level it"
+  sketch half on xz { half = path([0, 0], line([22 mm, 0]), line([22 mm, 8 mm]), arc([0, 20 mm], radius: 26.16667 mm, way: ccw)) }
+  dome = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1.0000000], x: [1.0000000, 0, 0])
+}

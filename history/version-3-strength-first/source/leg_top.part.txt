@@ -1,0 +1,17 @@
+partdown 3
+part "Leg, top tube" {
+  material "6061-T6"
+  color "#c9cdd2"
+  made by saw then drill
+  param length = 629.076327403946 mm in 500..700 mm "Tube length"
+  param wall = 3/16 inch in 1.5..5 mm "Tube wall"
+  param arm_side: count = 1 in -1..1 "Side that faces the middle"
+  let od = 2 inch
+  sketch tube_plan on xy { outline = rect(od, od, corner: 1 mm) - rect(od - 2 * wall, od - 2 * wall) }
+  tube = extrude(tube_plan, length)
+  // The latch pins drop through here
+  latch_holes = hole(place(origin: [-arm_side * 40 mm, 0, 0], z: [-arm_side, 0, 0], x: [0, 0, 1]), at: [[80.000 mm, 9 mm], [80.000 mm, -9 mm]], d: 8.3 mm, depth: 30 mm)
+  rivets = hole(place(origin: [40 mm, 0, length], z: [1, 0, 0], x: [0, 0, 1]), at: [[-14 mm, 9 mm], [-30 mm, -9 mm]], d: 6.5 mm)
+  frame start = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame end = place(origin: [0, 0, length], z: [0, 0, 1], x: [1, 0, 0])
+}

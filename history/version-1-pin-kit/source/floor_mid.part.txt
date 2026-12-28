@@ -1,0 +1,33 @@
+partdown 3
+part "Floor bar middle tube" {
+  material "6061-T6"
+  color "#b9bec4"
+  made by saw then drill then grind
+  or made by machine, material "7075-T6"
+
+  param od = 1.75 inch in 1.25..2 inch "Outside diameter"
+  param wall = 0.058 inch in 0.049..0.065 inch "Wall"
+  param length = 530 mm in 400..545 mm "Length"
+  param pin_at = 53.35 mm in 30..80 mm "End to lock hole"
+  param dip_lock = 323 mm in 200..450 mm "Lock hole for dips, from the top"
+  param overlap = 106.7 mm in 70..400 mm "Overlap with the next tube"
+
+  // Drawn from its top end, running along +Z
+  sketch section on xy { ring = circle(d: od) - circle(d: od - 2 * wall) }
+  tube = extrude(section, length)
+
+  // The lock holes go through both walls, on the side that bends least under a dip
+  frame top_side = place(origin: [od / 2, 0, pin_at], z: [1, 0, 0], x: [0, 1, 0])
+  top_lock = hole(top_side, at: [0, 0], d: 8.1 mm)
+  frame end_side = place(origin: [od / 2, 0, length - pin_at], z: [1, 0, 0], x: [0, 1, 0])
+  end_lock = hole(end_side, at: [0, 0], d: 8.1 mm)
+
+  // Second lock, for the narrow set-up
+  frame dip_side = place(origin: [od / 2, 0, dip_lock], z: [1, 0, 0], x: [0, 1, 0])
+  dip_hole = hole(dip_side, at: [0, 0], d: 8.1 mm)
+
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame next = place(origin: [0, 0, length - overlap], z: [0, 0, 1], x: [1, 0, 0])
+  frame end = place(origin: [0, 0, length], z: [0, 0, 1], x: [1, 0, 0])
+  frame lock = place(origin: [od / 2, 0, length - pin_at], z: [1, 0, 0], x: [0, 0, 1])
+}

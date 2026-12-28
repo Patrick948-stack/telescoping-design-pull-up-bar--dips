@@ -1,0 +1,16 @@
+partdown 3
+part "Foot fitting" {
+  material "6061-T6"
+  color "#5b6670"
+  made by machine
+  sketch disc_plan on xy { disc = circle(d: 36 mm) + rect(26 mm, 34 mm, center: [12 mm, 0]) }
+  disc = extrude(disc_plan, 6 mm)
+  // The foot strap runs through this closed slot, whose edges are rounded, set high so only rubber can reach the floor
+  sketch lug_plan on xy(-6 mm) { lug = rect(20 mm, 40 mm, center: [27 mm, 0], corner: 4 mm) - slot(from: [28 mm, -12 mm], to: [28 mm, 12 mm], width: 7 mm) }
+  lug = extrude(lug_plan, 8 mm)
+  sketch plug_plan on xy { plug = rect(18.95 mm, 18.95 mm, corner: 0.6 mm) }
+  plug = extrude(plug_plan, 32 mm, down: true)
+  pin_bore = hole(place(origin: [0, 40.0000 mm, -13.0000 mm], z: [0, 1.0000000, 0]), at: [0, 0], d: 4.3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1.0000000], x: [1.0000000, 0, 0])
+  frame sole = place(origin: [0, 0, 6.0000 mm], z: [0, 0, 1.0000000], x: [1.0000000, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Bar lock sleeve" {
+  material "4130 steel" (density: 7850 kg/m3, modulus: 205 GPa, yield: 435 MPa)
+  color "#e8641b"
+  made by saw then drill
+  param length = 190 mm in 150..240 mm "Length"
+  param od = 1.75 inch "Outside diameter"
+  // why: this sleeve carries the bar's bending across the fold, so it must cover both halves
+  sketch plan on yz(-length / 2) { ring = circle(d: od) - circle(d: 1.51 inch) }
+  tube = extrude(plan, length)
+  snap_hole = hole(place(origin: [74 mm, 60 mm, 0], z: [0, 1, 0]), at: [0, 0], d: 10.4 mm)
+  rims = chamfer(edges(tube.left + tube.right), 1 mm)
+  frame middle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Swing-up dip arm" {
+  material "6061-T6"
+  color "#e8641b"
+  made by machine
+  param reach = 292.1660 mm in 220..480 mm "Pivot to dip bar"
+  // One deep solid bar. It carries the whole dip load by itself, from the pivot and two latch pins
+  sketch root_plan on xz { root = circle(d: 30 mm) + rect(reach - 22 mm, 40 mm, center: [reach / 2 - 11 mm, 4 mm]) }
+  root = extrude(root_plan, 31.75 mm, both: true)
+  // The dip bar's hook sits on this round, between the bar's shoulder and the end cap
+  sketch tip_plan on yz(reach - 30 mm) { tip = circle(d: 25.4 mm) }
+  tip = extrude(tip_plan, 51 mm)
+  sketch cap_plan on yz(reach + 20.5 mm) { cap = circle(d: 32 mm) }
+  cap = extrude(cap_plan, 4 mm)
+  bore = hole(place(origin: [0, 60.0000 mm, 0], z: [0, 1.000000, 0]), at: [0, 0], d: 12.1 mm)
+  latch_bore = hole(place(origin: [48.0000 mm, 60.0000 mm, 0], z: [0, 1.000000, 0]), at: [0, 0], d: 12.4 mm)
+  frame pivot = place(origin: [0, 0, 0], z: [0, 1.000000, 0], x: [1.000000, 0, 0])
+}

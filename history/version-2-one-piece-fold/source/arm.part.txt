@@ -1,0 +1,21 @@
+partdown 3
+part "Swing-out dip arm" {
+  material "4130 steel" (density: 7850 kg/m3, modulus: 205 GPa, yield: 435 MPa)
+  color "#e8641b"
+  made by machine then weld
+  param reach = 114.2 mm in 90..150 mm "Pivot to dip bar"
+  param rod_d = 1 inch "Arm diameter"
+  sketch eye_plan on xz { eye = circle(d: 24 mm) + polygon([[-15.1 mm, 0], [-15.1 mm, 30 mm], [-4 mm, 30 mm], [16 mm, 12 mm], [16 mm, -12 mm], [0, -12 mm]]) }
+  eye = extrude(eye_plan, 22.6 mm, both: true)
+  // The wide heel presses over the leg tube's side walls, so weight on the arm holds it open
+  sketch heel_plan on xz { heel = polygon([[-15.1 mm, 17 mm], [-15.1 mm, 30 mm], [-4 mm, 30 mm], [-1 mm, 27 mm], [-1 mm, 17 mm]]) }
+  heel = extrude(heel_plan, 46 mm, both: true)
+  sketch rod_plan on yz(12.6 mm) { disc = circle(d: rod_d) }
+  rod = extrude(rod_plan, reach + 6.9 mm)
+  // The dip bar's hook sits in this groove, so it can't slide off the end
+  sketch groove_plan on xz { groove = rect(31 mm, 5 mm, center: [reach, 13.6 mm]) }
+  groove = cut(groove_plan, axis: x)
+  tip = chamfer(edges(rod.end), 2 mm)
+  bore = hole(place(origin: [0, 60 mm, 0], z: [0, 1, 0]), at: [0, 0], d: 12.1 mm)
+  frame pivot = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

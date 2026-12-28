@@ -1,0 +1,17 @@
+partdown 3
+part "Small slide bushing" {
+  material "Acetal" (density: 1410 kg/m3, modulus: 2.8 GPa, yield: 60 MPa)
+  color "#f2efe8"
+  made by machine
+  or made by print(process: "SLS"), material "PA12"
+  param outer = 1.5 inch "Bore that it slides in"
+  param inner = 1.25 inch "Tube that it's glued on"
+  param length = 60 mm in 10..120 mm "Length"
+  sketch plan on xy { outline = rect(outer - 0.2 mm, outer - 0.2 mm, corner: 0.8 mm) - rect(inner + 0.04 mm, inner + 0.04 mm, corner: 1 mm) }
+  body = extrude(plan, length)
+  button_hole = hole(place(origin: [0, 30 mm, 40 mm], z: [0, 1, 0]), at: [0, 0], d: 11 mm)
+  // The middle tube's spring pins run in these two grooves when the leg is shut
+  sketch groove_plan on xy(47 mm) { groove = rect(200 mm, 14 mm) }
+  groove = cut(groove_plan, depth: 60 mm)
+  frame start = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

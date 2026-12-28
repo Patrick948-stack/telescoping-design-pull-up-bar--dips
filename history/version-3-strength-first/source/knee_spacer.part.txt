@@ -1,0 +1,12 @@
+partdown 3
+part "Knee spacer" {
+  material "6061-T6"
+  color "#c9cdd2"
+  made by waterjet
+  sketch plan on yz {
+    pad = polygon([[-31 mm, 74 mm], [6 mm, 74 mm], [31 mm, 50 mm], [31 mm, 22 mm], [19 mm, 11 mm], [-31 mm, 11 mm]], corner: 2 mm)
+    holes = pad - circle(d: 8.1 mm, center: [4 mm, 24 mm]) - circle(d: 8.1 mm, center: [20 mm, 40 mm])
+  }
+  pad = extrude(plan, 8.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1.000000], x: [1.000000, 0, 0])
+}

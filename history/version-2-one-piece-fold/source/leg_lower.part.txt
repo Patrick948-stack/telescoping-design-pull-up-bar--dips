@@ -1,0 +1,44 @@
+partdown 3
+part "Leg below the knee" {
+  material "6061-T6"
+  color "#c9cdd2"
+  made by saw then machine then weld
+  or made by saw then machine then glue as "Bonded and riveted"
+  param length = 451 mm in 300..600 mm "Tube length"
+  param wall = 1/8 inch in 1.2..5 mm "Tube wall"
+  param overlap = 96 mm in 60..160 mm "Overlap with the next tube"
+  param arm_at = 137.5 mm in 100..160 mm "Dip arm, below the knee"
+  param arm_side: count = 1 in -1..1 "Side of the dip arm"
+  param pivot = 29.6 mm "Knee pivot, off the tube's middle"
+  let od = 2.25 inch
+  // The knee end is at 0, and the next tube slides out of the far end
+  sketch tube_plan on xy { outline = rect(od, od, corner: 1 mm) - rect(od - 2 * wall, od - 2 * wall) }
+  tube = extrude(tube_plan, length)
+  // A plate closes the knee end, so the two halves butt together on solid faces
+  sketch end_plan on xy { face = rect(od - 1 mm, od - 1 mm) - circle(d: 16 mm) }
+  end_plate = extrude(end_plan, 3.5 mm)
+  // The next tube's spring button pops out here
+  snap_hole = hole(place(origin: [30 mm, 0, length - overlap + 40 mm], z: [1, 0, 0]), at: [0, 0], d: 10.4 mm)
+  // Both cheeks turn on the knee pins, and lie inside the upper half's ears
+  sketch cheek_plan on yz(od / 2) {
+    cheek = rect(54 mm, 70 mm, center: [0, 35 mm], corner: 2 mm) + circle(d: 26 mm, center: [-pivot, 0]) + polygon([[-pivot, 0], [-pivot + 13 mm, 0], [-10 mm, 30 mm], [-26 mm, 34 mm], [-pivot - 2 mm, 12 mm]])
+  }
+  cheek_right = extrude(cheek_plan, 7.5 mm)
+  cheek_left = mirror(cheek_right, across: yz)
+  // The dip arm turns between two lugs, and its heel presses on this plate over the tube's side walls
+  sketch plate_plan on yz(arm_side * (od / 2 - 0.3 mm) + (arm_side - 1) * 2.65 mm) { plate = rect(54 mm, 130 mm, center: [0, 125 mm], corner: 3 mm) }
+  arm_plate = extrude(plate_plan, 5.3 mm)
+  sketch lug_plan on xz {
+    lug = circle(d: 24 mm, center: [arm_side * 49 mm, arm_at]) + rect(16 mm, 24 mm, center: [arm_side * 41 mm, arm_at])
+  }
+  lug_block = extrude(lug_plan, 48 mm, both: true)
+  sketch lug_gap_plan on xz { gap = rect(30 mm, 60 mm, center: [arm_side * 48.8 mm, arm_at]) }
+  lug_gap = cut(lug_gap_plan, depth: 23 mm, both: true)
+  arm_bore = hole(place(origin: [arm_side * 49 mm, 60 mm, arm_at], z: [0, 1, 0]), at: [0, 0], d: 12.1 mm)
+  latch_bore = hole(place(origin: [-arm_side * 60 mm, 16 mm, 13 mm], z: [-arm_side, 0, 0]), at: [0, 0], d: 10.2 mm, depth: 31.2 mm)
+  knee_bore = hole(place(origin: [60 mm, -pivot, 0], z: [1, 0, 0]), at: [0, 0], d: 12.1 mm)
+  frame knee = place(origin: [0, -pivot, 0], z: [1, 0, 0], x: [0, 0, -1])
+  frame slide = place(origin: [0, 0, length - overlap], z: [0, 0, 1], x: [1, 0, 0])
+  frame mouth = place(origin: [0, 0, length], z: [0, 0, 1], x: [1, 0, 0])
+  frame arm = place(origin: [arm_side * 49 mm, 0, arm_at], z: [0, arm_side, 0], x: [arm_side, 0, 0])
+}

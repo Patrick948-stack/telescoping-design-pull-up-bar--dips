@@ -1,0 +1,31 @@
+partdown 3
+part "Dip bar middle" {
+  material "7075-T6"
+  color "#c9cdd1"
+  made by turn then drill then grind
+  or made by turn then drill then grind, material "1018 steel"
+
+  param grip_d = 1.5 inch in 1.25..1.5 inch "Grip diameter"
+  param grip_l = 160 mm in 60..180 mm "Half the middle grip"
+  param d = 31.6 mm in 31.4..31.7 mm "Rod diameter"
+  param insert = 110 mm in 90..180 mm "Rod inside each bar half"
+  param bore = 22 mm in 0..26 mm "Bore"
+  param button_at = 25 mm in 18..35 mm "Shoulder to snap button"
+
+  // why: the wider stance makes the dip bar too long to pack in two pieces, so its middle is a third
+  sketch section on yz { ring = circle(d: d) - circle(d: bore) }
+  rod = extrude(section, 2 * (grip_l + insert), both: true)
+  // Middle grip, level with the bar halves, which push against its shoulders
+  sketch grip_plan on yz { ring = circle(d: grip_d) - circle(d: bore) }
+  grip = extrude(grip_plan, 2 * grip_l, both: true)
+  lead_in = chamfer(edges(rod.start + rod.end, rod.sides), 1.5 mm)
+  // Snap buttons hold each half on
+  frame button_side = place(origin: [grip_l + button_at, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  button_hole = hole(button_side, at: [0, 0], d: 8.1 mm, depth: 2 mm)
+  frame button_back = place(origin: [-grip_l - button_at, 0, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  back_hole = hole(button_back, at: [0, 0], d: 8.1 mm, depth: 2 mm)
+
+  frame middle = place(origin: [grip_l, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame button = place(origin: [grip_l + button_at, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame button_2 = place(origin: [-grip_l - button_at, 0, 0], z: [0, 1, 0], x: [-1, 0, 0])
+}

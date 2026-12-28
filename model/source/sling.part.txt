@@ -1,0 +1,15 @@
+partdown 3
+part "Dip sling" {
+  material "HMPE webbing" (density: 970 kg/m3)
+  color "#e8641b"
+  bought
+  designation "Dip sling: 10 mm HMPE runner, 22 kN, with a 150 mm chafe sleeve at its top end, sewn to order to 1250 mm between 18 mm pins, plus or minus 5 mm"
+  param length = 400 mm "Drawn length"
+  let whole = round(4 * length / 1 mm) * 1 mm
+  // rough: webbing is soft. It's drawn as flat lengths that slide together when the frame is folded
+  sketch plan on xy { strip = rect(length, 10 mm, center: [length / 2, 0]) }
+  strip = extrude(plan, 2 mm)
+  frame rail = place(origin: [0, 0, 0], z: [1.0000000, 0, 0], x: [0, 1.0000000, 0])
+  frame edge = place(origin: [0, 0, 0], z: [0, -1.0000000, 0], x: [1.0000000, 0, 0])
+  frame next_rail = place(origin: [length - 6 mm, 0, 2.3 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

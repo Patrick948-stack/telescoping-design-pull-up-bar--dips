@@ -1,0 +1,22 @@
+partdown 3
+part "Dip bar hook" {
+  material "6061-T6"
+  color "#e8641b"
+  made by machine
+  param spigot_d = 38.254 mm in 20..42 mm "Spigot in the tube"
+  // It drops over the arm, and the spring plunger's pin shuts it from below
+  sketch block_plan on yz(-19 mm) { block = rect(48 mm, 42 mm, center: [-4 mm, 1 mm], corner: 5 mm) }
+  block = extrude(block_plan, 38 mm)
+  sketch slot_plan on yz(-30 mm) { slot = slot(from: [0, 0], to: [-60 mm, 0], width: 25.8 mm) }
+  slot = cut(slot_plan)
+  sketch spigot_plan on xy(22 mm) { spigot = circle(d: spigot_d) }
+  spigot = extrude(spigot_plan, 40 mm)
+  rivets = hole(place(origin: [40.0000 mm, 0, 40.0000 mm], z: [1.000000, 0, 0]), at: [0, 0], d: 6.5 mm)
+  retainer_bore = hole(place(origin: [0, -18.6000 mm, -20.0000 mm], z: [0, 0, -1.000000], x: [1.000000, 0, 0]), at: [0, 0], d: 10.2 mm, depth: 36 mm)
+  frame hook = place(origin: [0, 0, 0], z: [-1.000000, 0, 0], x: [0, 0, 1.000000])
+  frame tube = place(origin: [0, 0, 22.0000 mm], z: [0, 0, 1.000000], x: [1.000000, 0, 0])
+  frame tube_flip = place(origin: [0, 0, 22.0000 mm], z: [0, 0, -1.000000], x: [-1.000000, 0, 0])
+  frame retainer = place(origin: [0, -18.6000 mm, -20.0000 mm], z: [0, 0, -1.000000], x: [1.000000, 0, 0])
+  frame pinned = place(origin: [0, 0, 40.0000 mm], z: [0, 0, 1.000000], x: [1.000000, 0, 0])
+  frame over = place(origin: [0, 0, 0], z: [-1.000000, 0, 0], x: [0, 0, 1.000000])
+}

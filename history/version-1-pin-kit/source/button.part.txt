@@ -1,0 +1,15 @@
+partdown 3
+part "Snap button" {
+  material "304 stainless"
+  color "#d5d8db"
+  bought
+  designation "Spring snap button, 5/16 inch button, single"
+
+  param reach = 27 mm in 15..30 mm "Tube axis to button top"
+
+  // Sits in a drilled pocket, pushed out by its own spring
+  sketch plan on xy(reach - 12 mm) { disc = circle(d: 7.9 mm) }
+  button = extrude(plan, 12 mm)
+  dome = fillet(edges(button.end), 2.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Red warning ring" {
+  material "PET film" (density: 1380 kg/m3)
+  color "#d3202a"
+  bought
+  designation "Red tape or paint, 8 mm wide, 0.1 thick"
+  // The lock sleeve covers this only when it's fully home, so red here means not locked
+  sketch plan on xy { ring = circle(d: 38.28 mm) - circle(d: 38.1 mm) }
+  ring = extrude(plan, 8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1.000000], x: [1.000000, 0, 0])
+}

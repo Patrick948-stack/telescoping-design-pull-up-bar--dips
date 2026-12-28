@@ -1,0 +1,12 @@
+partdown 3
+part "Stop pin" {
+  material "304 stainless"
+  color "#aeb3b8"
+  bought
+  designation "Slotted spring pin, stainless, 5 mm x 36 mm"
+
+  // Runs through the middle, flush with the bar on both sides
+  sketch plan on xy { disc = circle(d: 5 mm) - rect(1.2 mm, 3 mm, center: [2.2 mm, 0]) }
+  pin = extrude(plan, 36 mm, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

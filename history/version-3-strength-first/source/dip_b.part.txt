@@ -1,0 +1,17 @@
+partdown 3
+part "Dip bar, thin tube" {
+  material "4130 steel" (density: 7850 kg/m3, modulus: 205 GPa, yield: 435 MPa)
+  color "#8f969d"
+  made by saw then drill
+  param length = 581.706 mm in 500..700 mm "Length"
+  param od = 1.5 inch "Diameter"
+  param wall = 0.188 inch in 1..6 mm "Wall"
+  // It slides into the grip tube
+  sketch tube_plan on xy { ring = circle(d: od) - circle(d: od - 2 * wall) }
+  tube = extrude(tube_plan, length)
+  rivets = hole(place(origin: [40 mm, 0, length - 18 mm], z: [1, 0, 0]), at: [0, 0], d: 6.5 mm)
+  button_bore = hole(place(origin: [40 mm, 0, 75.0000 mm], z: [1, 0, 0]), at: [0, 0], d: 10.3 mm)
+  frame start = place(origin: [0, 0, 0], z: [0, 0, 1.000000], x: [1.000000, 0, 0])
+  frame end = place(origin: [0, 0, length], z: [0, 0, 1], x: [1, 0, 0])
+  frame button = place(origin: [0, 0, 75.0000 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Pull-up bar" {
+  material "4130 steel" (density: 7850 kg/m3, modulus: 205 GPa, yield: 435 MPa)
+  color "#8f969d"
+  made by saw then coat
+  param length = 744 mm in 600..900 mm "Length"
+  param od = 1.5 inch "Diameter"
+  param wall = 0.095 inch in 1.5..6 mm "Wall"
+  // One unbroken tube, finished in a rough-textured powder coat for grip. Nothing folds or is drilled where it bends the most
+  sketch plan on yz(-length / 2) { ring = circle(d: od) - circle(d: od - 2 * wall) }
+  tube = extrude(plan, length)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1.0000000], x: [1.0000000, 0, 0])
+}

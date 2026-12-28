@@ -1,0 +1,16 @@
+partdown 3
+part "Floor strap half" {
+  material "Polyester webbing" (density: 1100 kg/m3)
+  color "#f07a2c"
+  bought
+  designation "Low-stretch polyester webbing, 25 mm x 1.5 mm, {length:mm} mm with a sewn loop"
+
+  param length = 1150 mm in 600..1200 mm "Length"
+  param lift = 0 mm in 0..6 mm "Runs this much higher at the buckle"
+
+  // Loops round the bar of the foot's tab, then runs along the floor
+  sketch side_plan on xz { band = stroke([[length, 5 mm + lift], [60 mm, 5 mm + lift], [20 mm, 5 mm], [-10 mm, 5 mm], [-10 mm, -5 mm], [3 mm, -5 mm], [14 mm, 4 mm]], width: 1.5 mm) }
+  band = extrude(side_plan, 25 mm, both: true)
+  frame loop = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame buckle = place(origin: [length - 60 mm, 0, 5 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

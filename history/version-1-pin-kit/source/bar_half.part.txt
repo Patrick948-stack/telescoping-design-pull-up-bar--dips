@@ -1,0 +1,33 @@
+partdown 3
+part "Pull-up bar half" {
+  material "6061-T6"
+  color "#c9cdd1"
+  made by saw then drill then grind
+  or made by saw then drill, material "7075-T6"
+
+  param od = 1.5 inch in 1.25..1.5 inch "Grip diameter"
+  param wall = 0.125 inch in 0.083..0.188 inch "Wall"
+  param length = 405 mm in 400..540 mm "Length"
+  param wide_at = 360 mm in 250..420 mm "Head position for pull-ups"
+  param dip_at = 130 mm in 115..200 mm "Head position for dips"
+  param button_at = 25 mm in 18..35 mm "Joint to snap button"
+
+  // why: it stops at the heads, so nobody can hang outside a leg, which overloaded the top leg joints
+  // Starts at the joint in the middle and runs along +X
+  sketch section on yz { ring = circle(d: od) - circle(d: od - 2 * wall) }
+  tube = extrude(section, length)
+  // Holes run front to back, where a hanging load bends the bar least
+  sketch lock_plan on xz { holes = repeat(circle(d: 8.1 mm), at: [[wide_at, 0], [dip_at, 0]]) }
+  head_locks = cut(lock_plan)
+  frame button_side = place(origin: [button_at, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  button_hole = hole(button_side, at: [0, 0], d: 8.1 mm, depth: 2 mm)
+
+  // The pin through the end stop, which keeps the head from sliding off the bar
+  param stop_at = 8 mm in 6..10 mm "End to stop pin"
+  sketch stop_plan on xz { hole = circle(d: 5 mm, center: [length - stop_at, 0]) }
+  stop_hole = cut(stop_plan)
+
+  frame joint_end = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame outer = place(origin: [length, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame stop = place(origin: [length - stop_at, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

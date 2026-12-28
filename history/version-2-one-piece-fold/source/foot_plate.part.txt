@@ -1,0 +1,15 @@
+partdown 3
+part "Foot plate" {
+  material "304 stainless"
+  color "#8f969d"
+  made by machine then weld
+  param side: count = 1 in -1..1 "Side of the strap eye"
+  sketch plan on xy { disc = circle(d: 52 mm) }
+  disc = extrude(plan, 10 mm)
+  // The side strap hangs on this rod, close to the ground
+  sketch rod_plan on yz(side * 16 mm + (side - 1) * 16.5 mm) { rod = circle(d: 8 mm, center: [0, 5 mm]) }
+  rod = extrude(rod_plan, 33 mm)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame sole = place(origin: [0, 0, 10 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame eye = place(origin: [side * 36 mm, 0, 5 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

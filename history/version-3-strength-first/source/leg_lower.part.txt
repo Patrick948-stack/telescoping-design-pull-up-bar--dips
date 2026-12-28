@@ -1,0 +1,27 @@
+partdown 3
+part "Leg below the knee" {
+  material "6061-T6"
+  color "#c9cdd2"
+  made by saw then drill
+  param length = 683.076327403946 mm in 500..700 mm "Tube length"
+  param wall = 3/16 inch in 1.5..5 mm "Tube wall"
+  param arm_side: count = 1 in -1..1 "Side that faces the middle"
+  let od = 2.5 inch
+  sketch tube_plan on xy { outline = rect(od, od, corner: 1 mm) - rect(od - 2 * wall, od - 2 * wall) }
+  tube = extrude(tube_plan, length)
+  // The snap latch's two pins drop in here, on the outer face
+  // A nylon-tipped screw rubs on the thin tube here, so a freed tube slides instead of dropping
+  drag_hole = hole(place(origin: [arm_side * 40 mm, 0, length - 10 mm], z: [arm_side, 0, 0], x: [0, 0, 1]), at: [0, 0], d: 8.2 mm, depth: 25 mm)
+  latch_holes = hole(place(origin: [-arm_side * 40 mm, 0, length - 100 mm], z: [-arm_side, 0, 0], x: [0, 0, 1]), at: [[0, 9 mm], [0, -9 mm]], d: 8.3 mm, depth: 25 mm)
+  // Bolts for the knee plates
+  knee_bolts = hole(place(origin: [40 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), at: [[-18 mm, 34 mm], [12 mm, 34 mm]], d: 8.1 mm)
+  knee_latch_holes = hole(place(origin: [40 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), at: [[17 mm, 10 mm]], d: 13 mm)
+  // Screws hold the dip arm's saddle to both side walls, where they load in shear
+  bracket_holes = hole(place(origin: [0, 40 mm, 155.0 mm], z: [0, 1, 0], x: [1, 0, 0]), at: [[-9 mm, 90 mm], [9 mm, 90 mm], [-9 mm, 42 mm], [9 mm, 42 mm], [-9 mm, -6 mm], [9 mm, -6 mm]], d: 8 mm)
+  frame bracket = place(origin: [0, 0, 155.0 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame knee = place(origin: [0, -39.0 mm, 0], z: [1, 0, 0], x: [0, 0, -1])
+  frame butt = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame slide = place(origin: [0, 0, length - 180.0000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame mouth = place(origin: [0, 0, length], z: [0, 0, 1], x: [1, 0, 0])
+  frame latch = place(origin: [-arm_side * (od / 2 + 3.5 mm), 0, length - 100 mm], z: [-arm_side, 0, 0], x: [0, 0, 1])
+}

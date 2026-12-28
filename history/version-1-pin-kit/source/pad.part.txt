@@ -1,0 +1,16 @@
+partdown 3
+part "Rubber pad" {
+  material "Natural rubber" (density: 1100 kg/m3)
+  color "#4a4d50"
+  made by waterjet then glue
+  or made by stamp
+
+  param d = 86 mm in 60..120 mm "Diameter"
+  param t = 10 mm in 6..14 mm "Thickness"
+
+  // Grips the floor and evens out small bumps
+  sketch plan on xy { disc = circle(d: d) }
+  pad = extrude(plan, t, down: true)
+  edge = chamfer(edges(pad.end), 2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

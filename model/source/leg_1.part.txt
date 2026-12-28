@@ -1,0 +1,25 @@
+partdown 3
+part "Leg tube one" {
+  material "6005A-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 240 MPa)
+  color "#c9cdd2"
+  made by saw then drill
+  param length = 507.000 mm in 400..700 mm "Length"
+  param wall = 0.110 inch in 1.5..4 mm "Wall"
+  let od = 2 inch
+  sketch tube_plan on xy { outline = rect(od, od, corner: 1 mm) - rect(od - 2 * wall, od - 2 * wall) }
+  tube = extrude(tube_plan, length)
+  // Two separate spring locks sit at this mouth, on the outer and the side face
+  lock_outer = hole(place(origin: [-40.0 mm, 2.0 mm, length - 10 mm], z: [-1, 0, 0], x: [0, 1, 0]), at: [0, 0], d: 5.2 mm, depth: 30 mm)
+  taps_outer = hole(place(origin: [-40.0 mm, 2.0 mm, length - 10 mm], z: [-1, 0, 0], x: [0, 1, 0]), at: [[-10.5 mm, 0], [10.5 mm, 0]], d: 3.3 mm, depth: 30 mm)
+  frame plunger_outer = place(origin: [-1 * od / 2 + 0.0 mm, 0 * od / 2 + 2.0 mm, length - 10 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  lock_side = hole(place(origin: [2.0 mm, -40.0 mm, length - 10 mm], z: [0, -1, 0], x: [1, 0, 0]), at: [0, 0], d: 5.2 mm, depth: 30 mm)
+  taps_side = hole(place(origin: [2.0 mm, -40.0 mm, length - 10 mm], z: [0, -1, 0], x: [1, 0, 0]), at: [[-10.5 mm, 0], [10.5 mm, 0]], d: 3.3 mm, depth: 30 mm)
+  frame plunger_side = place(origin: [0 * od / 2 + 2.0 mm, -1 * od / 2 + 0.0 mm, length - 10 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame slide = place(origin: [0, 0, length - 94.7637 mm], z: [0, 0, 1], x: [1, 0, 0])
+  pivot_bore = hole(place(origin: [0, 40.0000 mm, 20.0000 mm], z: [0, 1.0000000, 0]), at: [0, 0], d: 10.1 mm)
+  lock_bore = hole(place(origin: [0, -40.0000 mm, 77.0000 mm], z: [0, -1.0000000, 0]), at: [0, 0], d: 10.3 mm)
+  liner_pin = hole(place(origin: [40.0000 mm, 0, 42.0000 mm], z: [1.0000000, 0, 0]), at: [0, 0], d: 6 mm)
+  frame hang = place(origin: [0, 0, 20.0000 mm], z: [0, 1.0000000, 0], x: [0, 0, 1.0000000])
+  frame start = place(origin: [0, 0, 0], z: [0, 0, 1.0000000], x: [1.0000000, 0, 0])
+  frame end = place(origin: [0, 0, length], z: [0, 0, 1], x: [1, 0, 0])
+}

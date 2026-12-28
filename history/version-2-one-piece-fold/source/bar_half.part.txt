@@ -1,0 +1,31 @@
+partdown 3
+part "Pull-up bar half" {
+  material "4130 steel" (density: 7850 kg/m3, modulus: 205 GPa, yield: 435 MPa)
+  color "#8f969d"
+  made by saw then machine then weld
+  param reach = 335 mm in 280..380 mm "Between its two pivots"
+  param od = 1.5 inch "Bar diameter"
+  param wall = 3/16 inch in 2..6 mm "Bar wall"
+  let start = -13 mm
+  sketch round_plan on yz(start) { disc = circle(d: od) }
+  bar = extrude(round_plan, reach - 25 mm)
+  // A block at the hub end holds the pivot and the lock pin
+  sketch end_plan on xz { block = slot(from: [reach, 12 mm], to: [reach, -14 mm], width: 24 mm) + polygon([[reach - 44 mm, 16 mm], [reach, 24 mm], [reach, -26 mm], [reach - 44 mm, -16 mm]]) }
+  end_block = extrude(end_plan, 36.6 mm, both: true)
+  // Hollow between the two solid ends
+  sketch bore_plan on yz(70 mm) { bore = circle(d: od - 2 * wall) }
+  bore = cut(bore_plan, from: -200 mm, depth: 200 mm)
+  // The centre link folds into this slot
+  sketch link_slot_plan on xy(60 mm) { room = rect(60 mm, 14.4 mm, center: [16 mm - 30 mm, 0]) }
+  link_slot = cut(link_slot_plan, depth: 120 mm)
+  vent = hole(place(origin: [180 mm, 60 mm, 0], z: [0, 1, 0]), at: [0, 0], d: 3 mm, depth: 65 mm)
+  link_bore = hole(place(origin: [0, 60 mm, 0], z: [0, 1, 0]), at: [0, 0], d: 10.1 mm)
+  pivot_bore = hole(place(origin: [reach, 60 mm, 12 mm], z: [0, 1, 0]), at: [0, 0], d: 12.1 mm)
+  lock_bore = hole(place(origin: [reach, 60 mm, -14 mm], z: [0, 1, 0]), at: [0, 0], d: 10.2 mm)
+  button_bore = hole(place(origin: [50 mm, 60 mm, 0], z: [0, 1, 0]), at: [0, 0], d: 10.2 mm)
+  frame inner = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame hub = place(origin: [reach, 0, 12 mm], z: [0, -1, 0], x: [cos(1.82061 deg), 0, sin(1.82061 deg)])
+  frame rail = place(origin: [-24 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame button = place(origin: [50 mm, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame pin = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

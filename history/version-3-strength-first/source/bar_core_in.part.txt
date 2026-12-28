@@ -1,0 +1,14 @@
+partdown 3
+part "Bar core, middle end" {
+  material "7075-T6"
+  color "#5b6670"
+  made by turn then machine
+  // Solid metal inside the thin tube where pins and the sleeve press on it
+  sketch plan on yz(-13 mm) { disc = circle(d: 25.350 mm) }
+  core = extrude(plan, 88 mm)
+  sketch link_slot_plan on xy(60 mm) { room = rect(60 mm, 14.4 mm, center: [-14 mm, 0]) }
+  link_slot = cut(link_slot_plan, depth: 120 mm)
+  link_bore = hole(place(origin: [0, 60.0000 mm, 0], z: [0, 1.000000, 0]), at: [0, 0], d: 10.1 mm)
+  button_bore = hole(place(origin: [50.0000 mm, 60.0000 mm, 0], z: [0, 1.000000, 0]), at: [0, 0], d: 10.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1.000000], x: [1.000000, 0, 0])
+}

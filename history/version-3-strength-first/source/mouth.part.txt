@@ -1,0 +1,17 @@
+partdown 3
+part "Tube mouth collar" {
+  material "6061-T6"
+  color "#e8641b"
+  made by machine
+  param arm_side: count = 1 in -1..1 "Side that faces the middle"
+  param slider = 2 inch "Tube that slides through"
+  param depth = 25 mm in 10..40 mm "Depth"
+  // It stiffens the thick tube's end, guides the thin tube, and carries the latch
+  sketch shell_plan on xy(-30 mm) { shell = rect(70.5 mm, 70.5 mm, corner: 3 mm) - rect(63.54 mm, 63.54 mm, corner: 1 mm) }
+  shell = extrude(shell_plan, 33 mm)
+  sketch lip_plan on xy { lip = rect(70.5 mm, 70.5 mm, corner: 3 mm) - rect(slider + 0.3 mm, slider + 0.3 mm, corner: 1.4 mm) }
+  lip = extrude(lip_plan, 3 mm)
+  drag_hole = hole(place(origin: [arm_side * 40 mm, 0, -10 mm], z: [arm_side, 0, 0], x: [0, 0, 1]), at: [0, 0], d: 7 mm, depth: 20 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1.000000], x: [1.000000, 0, 0])
+  frame drag = place(origin: [arm_side * 34.95 mm, 0, -10 mm], z: [arm_side, 0, 0], x: [0, 0, 1])
+}

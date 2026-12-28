@@ -1,0 +1,12 @@
+partdown 3
+part "Sling washer" {
+  material "304 stainless"
+  color "#8f969d"
+  bought
+  designation "Washer {id:mm} x {od:mm} x 2 mm"
+  param id = 10 mm "Bolt"
+  param od = 22 mm "Outside"
+  sketch plan on xy { ring = circle(d: od) - circle(d: id + 0.2 mm) }
+  ring = extrude(plan, 2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1.0000000], x: [1.0000000, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Dip bar, grip tube" {
+  material "4130 steel" (density: 7850 kg/m3, modulus: 205 GPa, yield: 435 MPa)
+  color "#8f969d"
+  made by saw then machine
+  param length = 461 mm in 300..600 mm "Length"
+  param od = 1.5 inch "Diameter"
+  param wall = 0.12 inch in 2..5 mm "Wall"
+  sketch tube_plan on xy(0 mm) { ring = circle(d: od) - circle(d: od - 2 * wall) }
+  tube = extrude(tube_plan, length - 0 mm)
+  start_hole = hole(place(origin: [-60 mm, 0, 53.064 mm], z: [-1, 0, 0]), at: [0, 0], d: 10.4 mm, depth: 50 mm)
+  pin_hole = hole(place(origin: [-60 mm, 0, length - 13 mm], z: [-1, 0, 0]), at: [0, 0], d: 10.2 mm, depth: 50 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lock = place(origin: [-od / 2, 0, length - 13 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame far_hook = place(origin: [0, 0, 873.936 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

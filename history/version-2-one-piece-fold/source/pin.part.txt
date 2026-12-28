@@ -1,0 +1,17 @@
+partdown 3
+part "Pivot pin" {
+  material "4140 steel"
+  color "#8f969d"
+  bought
+  designation "Shoulder pin {d:mm} x {length:mm}, retained"
+  param d = 12 mm in 6..20 mm "Diameter"
+  param length = 58.7 mm "Length"
+  param head = 3 mm in 0..6 mm "Head height"
+  sketch plan on xy(-length / 2) { disc = circle(d: d) }
+  shank = extrude(plan, length)
+  sketch head_plan on xy(length / 2) { disc = circle(d: 1.6 * d) }
+  head_a = extrude(head_plan, head)
+  head_b = mirror(head_a, across: xy)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame head_seat = place(origin: [0, 0, length / 2], z: [0, 0, 1], x: [1, 0, 0])
+}

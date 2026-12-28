@@ -1,0 +1,13 @@
+partdown 3
+part "Slide bushing" {
+  material "Acetal" (density: 1410 kg/m3, modulus: 2.8 GPa, yield: 60 MPa)
+  color "#f2efe8"
+  made by machine
+  or made by print(process: "SLS"), material "PA12"
+  param outer = 2.125 inch "Bore that it slides in"
+  param inner = 2 inch "Tube that it is glued on"
+  param length = 28 mm in 10..60 mm "Length"
+  sketch plan on xy { outline = rect(outer - 0.2 mm, outer - 0.2 mm, corner: 0.8 mm) - rect(inner + 0.04 mm, inner + 0.04 mm, corner: 1 mm) }
+  body = extrude(plan, length)
+  frame start = place(origin: [0, 0, 0], z: [0, 0, 1.000000], x: [1.000000, 0, 0])
+}

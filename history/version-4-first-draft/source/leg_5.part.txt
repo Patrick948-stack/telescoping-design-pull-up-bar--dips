@@ -1,0 +1,20 @@
+partdown 3
+part "Leg tube five" {
+  material "6061-T6"
+  color "#c9cdd2"
+  made by saw then drill
+  param length = 610.000 mm in 400..700 mm "Length"
+  param wall = 0.125 inch in 1.5..4 mm "Wall"
+  let od = 1 inch
+  sketch tube_plan on xy { outline = rect(od, od, corner: 1 mm) - rect(od - 2 * wall, od - 2 * wall, corner: 0.5 mm) }
+  tube = extrude(tube_plan, length)
+  // The lock pins of the tube above drop in here, and only here, so it can't stop short
+  catch_outer = hole(place(origin: [-40.0000 mm, 2.0000 mm, 84.7637 mm], z: [-1.0000000, 0, 0], x: [0, 1.0000000, 0]), at: [0, 0], d: 5.3 mm, depth: 30 mm)
+  catch_side = hole(place(origin: [2.0000 mm, -40.0000 mm, 84.7637 mm], z: [0, -1.0000000, 0], x: [1.0000000, 0, 0]), at: [0, 0], d: 5.3 mm, depth: 30 mm)
+  // A tethered pin through one of these numbered holes sets a lower bar
+  low_settings = hole(place(origin: [0, 40.0000 mm, 0], z: [0, 1.0000000, 0], x: [0, 0, 1.0000000]), at: [[167.964 mm, 0], [237.964 mm, 0]], d: 4.3 mm)
+  parked = hole(place(origin: [0, 40 mm, length - 13 mm], z: [0, 1, 0], x: [1, 0, 0]), at: [0, 0], d: 4.3 mm)
+  frame park = place(origin: [0, 0, length - 13 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame start = place(origin: [0, 0, 0], z: [0, 0, 1.0000000], x: [1.0000000, 0, 0])
+  frame end = place(origin: [0, 0, length], z: [0, 0, 1], x: [1, 0, 0])
+}

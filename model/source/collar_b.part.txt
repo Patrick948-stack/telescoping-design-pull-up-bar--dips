@@ -1,0 +1,29 @@
+partdown 3
+part "Dip arm collar" {
+  material "7075-T6"
+  color "#5b6670"
+  made by machine
+  // Wraps the third tube. The arm hangs freely between its two lugs: the slings hold it up, so it is only pushed or pulled along its length
+  sketch ring_plan on xy(-50 mm) { ring = rect(52 mm, 52 mm, corner: 3 mm) - rect(38.3 mm, 38.3 mm, corner: 0.8 mm) - circle(d: 4 mm, center: [-18.1 mm, -18.1 mm]) - circle(d: 4 mm, center: [-18.1 mm, 18.1 mm]) - circle(d: 4 mm, center: [18.1 mm, -18.1 mm]) - circle(d: 4 mm, center: [18.1 mm, 18.1 mm]) }
+  ring = extrude(ring_plan, 50 mm)
+  sketch lug_1_plan on place(origin: [65.8297 mm, 13.3626 mm, -27.0000 mm], z: [-0.6296324, -0.7768932, 0], x: [0.7768932, -0.6296324, 0]) { lug = polygon([[-41.190 mm, -20.000 mm], [-0.000 mm, -13.000 mm], [4.975 mm, -12.010 mm], [9.192 mm, -9.192 mm], [12.010 mm, -4.975 mm], [13.000 mm, 0.000 mm], [12.010 mm, 4.975 mm], [9.192 mm, 9.192 mm], [4.975 mm, 12.010 mm], [-41.190 mm, 26.900 mm]]) }
+  lug_1 = extrude(lug_1_plan, 7 mm)
+  sketch lug_2_plan on place(origin: [48.5777 mm, -7.9243 mm, -27.0000 mm], z: [-0.6296324, -0.7768932, 0], x: [0.7768932, -0.6296324, 0]) { lug = polygon([[-41.190 mm, -20.000 mm], [-0.000 mm, -13.000 mm], [4.975 mm, -12.010 mm], [9.192 mm, -9.192 mm], [12.010 mm, -4.975 mm], [13.000 mm, 0.000 mm], [12.010 mm, 4.975 mm], [9.192 mm, 9.192 mm], [4.975 mm, 12.010 mm], [-41.190 mm, 26.900 mm]]) }
+  lug_2 = extrude(lug_2_plan, 7 mm)
+  sketch pad_plan on xy(-49 mm) { pad = rect(13 mm, 62 mm, center: [26.5 mm, 9 mm], corner: 2.5 mm) }
+  pad = extrude(pad_plan, 46 mm)
+  sketch bore_room on xy(10 mm) { room = rect(38.3 mm, 38.3 mm, corner: 0.8 mm) + circle(d: 4 mm, center: [-18.1 mm, -18.1 mm]) + circle(d: 4 mm, center: [-18.1 mm, 18.1 mm]) + circle(d: 4 mm, center: [18.1 mm, -18.1 mm]) + circle(d: 4 mm, center: [18.1 mm, 18.1 mm]) }
+  clear_bore = cut(bore_room, depth: 70 mm)
+  // Notches let the tube's two locks sit straight on the tube
+  sketch notch_plan on xy {
+    outer = rect(12 mm, 40 mm, center: [-25.05 mm, 2 mm])
+    side = rect(40 mm, 26 mm, center: [2 mm, -31.5 mm])
+  }
+  notches = cut(notch_plan, depth: 19 mm)
+  // Tapped M6 through the collar's own wall. The screws' plain points reach into holes in the tube
+  screws = hole(place(origin: [0, 40.0000 mm, 0], z: [0, 1.0000000, 0], x: [1.0000000, 0, 0]), at: [[0, 25.5 mm], [0, 37 mm]], d: 5 mm)
+  sketch pivot_plan on place(origin: [73.8890 mm, 23.3068 mm, -27.0000 mm], z: [0.6296324, 0.7768932, 0], x: [0.7768932, -0.6296324, 0]) { bore = circle(d: 10.1 mm) }
+  pivot_bore = cut(pivot_plan, depth: 60 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1.0000000], x: [1.0000000, 0, 0])
+  frame turn = place(origin: [55.0000 mm, 0, -27.0000 mm], z: [-0.6296324, -0.7768932, 0], x: [0.6903470, -0.5594912, -0.4586836])
+}

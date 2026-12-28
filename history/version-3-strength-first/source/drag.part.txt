@@ -1,0 +1,13 @@
+partdown 3
+part "Drag screw" {
+  material "Nylon" (density: 1140 kg/m3)
+  color "#f2efe8"
+  bought
+  designation "Nylon-tipped set screw M8 x 9"
+  // why: it rubs on the thin tube, so a freed tube is meant to slide down slowly
+  sketch plan on xy(-9.3 mm) { disc = circle(d: 6.8 mm) }
+  body = extrude(plan, 9.3 mm)
+  sketch hex_plan on xy(-3 mm) { hex = ngon(6, across: 4 mm) }
+  hex = cut(hex_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1.000000], x: [1.000000, 0, 0])
+}

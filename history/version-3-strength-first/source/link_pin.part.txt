@@ -1,0 +1,10 @@
+partdown 3
+part "Link pin" {
+  material "4140 steel"
+  color "#8f969d"
+  bought
+  designation "Dowel pin 10 mm x 36 mm, held in by the lock sleeve and staked"
+  sketch plan on xy(-18 mm) { disc = circle(d: 10 mm) }
+  shank = extrude(plan, 36 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1.000000], x: [1.000000, 0, 0])
+}

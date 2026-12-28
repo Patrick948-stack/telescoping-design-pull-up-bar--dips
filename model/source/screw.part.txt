@@ -1,0 +1,12 @@
+partdown 3
+part "Collar screw" {
+  material "4140 steel"
+  color "#8f969d"
+  bought
+  designation "Set screw M6 x 10 with full dog point, ISO 4028, class 45H, with threadlocker"
+  sketch plan on xy(-5.6 mm) { disc = circle(d: 4.9 mm) }
+  shank = extrude(plan, 6.5 mm)
+  sketch dog_plan on xy(-8.6 mm) { disc = circle(d: 4 mm) }
+  dog = extrude(dog_plan, 3.1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1.0000000], x: [1.0000000, 0, 0])
+}

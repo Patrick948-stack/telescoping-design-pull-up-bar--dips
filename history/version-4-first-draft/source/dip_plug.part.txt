@@ -1,0 +1,18 @@
+partdown 3
+part "Dip bar plug and peg" {
+  material "7075-T6"
+  color "#8f969d"
+  made by turn then drill
+  sketch plug_plan on xy(-44 mm) { ring = circle(d: 31.6 mm) - circle(d: 22 mm) }
+  plug = extrude(plug_plan, 44 mm)
+  sketch cap_plan on xy { cap = circle(d: 38.1 mm) }
+  cap = extrude(cap_plan, 3 mm)
+  // The peg goes right through the bar and its plug
+  sketch peg_plan on place(origin: [0, 16.0000 mm, -26.0000 mm], z: [0, -1.0000000, 0], x: [1.0000000, 0, 0]) { peg = circle(d: 14 mm) }
+  peg = extrude(peg_plan, 59 mm)
+  tip = chamfer(edges(peg.end), 2.5 mm)
+  // The arm's lock pin drops into this groove
+  sketch groove_plan on place(origin: [0, -30.8000 mm, -26.0000 mm], z: [0, 1.0000000, 0], x: [1.0000000, 0, 0]) { ring = circle(d: 18 mm) - circle(d: 9.4 mm) }
+  groove = cut(groove_plan, depth: 6.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1.0000000], x: [1.0000000, 0, 0])
+}

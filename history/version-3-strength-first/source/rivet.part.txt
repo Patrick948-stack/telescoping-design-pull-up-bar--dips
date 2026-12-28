@@ -1,0 +1,11 @@
+partdown 3
+part "Solid rivet" {
+  material "4140 steel"
+  color "#8f969d"
+  bought
+  designation "Close-tolerance rivet or bolt, 6.5 mm x {length:mm} grip"
+  param length = 38 mm "Grip"
+  sketch plan on yz(-length / 2) { disc = circle(d: 6.45 mm) }
+  shank = extrude(plan, length)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

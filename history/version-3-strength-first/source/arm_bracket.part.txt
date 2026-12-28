@@ -1,0 +1,33 @@
+partdown 3
+part "Dip arm bracket" {
+  material "7075-T6"
+  color "#5b6670"
+  made by machine
+  param side: count = 1 in -1..1 "Side that faces the middle"
+  // Two lugs carry the arm. They lean 2.8 degrees, so the arm swings out level and square to the dip bar.
+  sketch lug_plan on xy(-100 mm) {
+    near = rect(82 mm, 10 mm, center: [side * 22 mm, 21.4 mm])
+    far = rect(82 mm, 10 mm, center: [side * 22 mm, -21.4 mm])
+    pair = move(turn(near + far, side * 2.7772 deg), by: [side * 52.35 mm, 0]) - rect(63.7 mm, 90 mm)
+  }
+  lugs = extrude(lug_plan, 116 mm)
+  sketch base_plan on xy(-100 mm) { base = rect(8 mm, 73.5 mm, center: [side * 35.75 mm, 0]) }
+  base = extrude(base_plan, 88 mm)
+  // The saddle's sides wrap the leg
+  sketch flange_plan on xy(-100 mm) { sides = rect(59.3 mm, 73.5 mm, center: [side * 6.7 mm, 0]) - rect(120 mm, 63.7 mm)
+    web = rect(3.2 mm, 64.2 mm, center: [side * 33.6 mm, 0]) }
+  flanges = extrude(flange_plan, 116 mm)
+  frame turn = place(origin: [side * 52.35 mm, 0, 0], z: [0.0484525, side * -0.9988255, side * 0.0000000], x: [side * 0.9898351, 0.0480164, -0.1338688])
+  frame bolt = place(origin: [side * 52.35 mm , 0, 0], z: [0.0484525, side * -0.9988255, side * 0.0000000], x: [side * 0.9898351, 0.0480164, -0.1338688])
+  sketch bore_plan on turn { bore = circle(d: 12.1 mm) }
+  bore = cut(bore_plan)
+  sketch pin_plan on turn { bore = circle(d: 12.4 mm, center: [48.0 mm, 0]) }
+  latch_bore = cut(pin_plan)
+  screws_a = hole(place(origin: [0, 36.75 mm, 0], z: [0, 1, 0], x: [1, 0, 0]), at: [[-9 mm, 90 mm], [9 mm, 90 mm], [-9 mm, 42 mm], [9 mm, 42 mm], [-9 mm, -6 mm], [9 mm, -6 mm]], d: 8.2 mm)
+  sketch sink_plan on xz(36.75 mm) { sinks = repeat(circle(d: 13.4 mm), at: [[-9 mm, -90 mm], [9 mm, -90 mm], [-9 mm, -42 mm], [9 mm, -42 mm], [-9 mm, 6 mm], [9 mm, 6 mm]]) }
+  sinks = cut(sink_plan, depth: 1.9 mm)
+  more_sinks = mirror(sinks, across: xz)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1.000000], x: [1.000000, 0, 0])
+  frame latch = place(origin: [side * 99.8621 mm + side * 1.2791 mm, -24.0642 mm, -6.4257 mm], z: [side * 0.0484525, -0.9988255, 0], x: [0, 0, -1])
+  frame latch_near = place(origin: [side * 99.8621 mm - side * 1.2791 mm, 28.6738 mm, -6.4257 mm], z: [side * -0.0484525, 0.9988255, 0], x: [0, 0, -1])
+}

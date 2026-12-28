@@ -1,0 +1,24 @@
+partdown 3
+part "Dip bar half" {
+  material "6061-T6"
+  color "#c9cdd1"
+  made by saw then drill then grind
+  or made by saw then drill, material "7075-T6"
+
+  param od = 1.5 inch in 1.25..1.5 inch "Grip diameter"
+  param wall = 0.125 inch in 0.083..0.188 inch "Wall"
+  param length = 444.3 mm in 300..480 mm "Length"
+  param button_at = 25 mm in 18..35 mm "Joint to snap button"
+
+  // Starts at the joint in the middle and runs along +X
+  sketch section on yz { ring = circle(d: od) - circle(d: od - 2 * wall) }
+  tube = extrude(section, length)
+  frame button_side = place(origin: [button_at, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  button_hole = hole(button_side, at: [0, 0], d: 8.1 mm, depth: 2 mm)
+  // Two rivets hold the yoke in for good
+  sketch rivet_plan on xz { holes = repeat(circle(d: 5 mm), at: [[length - 15 mm, 0], [length - 35 mm, 0]]) }
+  rivet_holes = cut(rivet_plan)
+
+  frame joint_end = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame outer = place(origin: [length, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

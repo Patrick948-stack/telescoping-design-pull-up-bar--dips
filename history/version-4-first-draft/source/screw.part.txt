@@ -1,0 +1,12 @@
+partdown 3
+part "Collar screw" {
+  material "4140 steel"
+  color "#8f969d"
+  bought
+  designation "Low-head screw M5 x 8, with threadlocker"
+  sketch plan on xy(-7.4 mm) { disc = circle(d: 4.9 mm) }
+  shank = extrude(plan, 7.4 mm)
+  sketch head_plan on xy { disc = circle(d: 9 mm) }
+  head = extrude(head_plan, 1.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1.0000000], x: [1.0000000, 0, 0])
+}

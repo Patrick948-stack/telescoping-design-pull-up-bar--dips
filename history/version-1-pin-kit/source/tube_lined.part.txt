@@ -1,0 +1,41 @@
+partdown 3
+part "Lined leg tube" {
+  material "6061-T6"
+  color "#b9bec4"
+  made by saw then glue then drill then grind
+  or made by machine, material "7075-T6"
+
+  param od = 1.625 inch in 1.25..2 inch "Outside diameter"
+  param wall = 0.058 inch in 0.049..0.065 inch "Wall"
+  param length = 545 mm in 400..545 mm "Length"
+  param liner = 246 mm in 120..250 mm "Liner from the top end"
+  param liner_wall = 0.125 inch in 0.058..0.125 inch "Liner wall"
+  param top_pin = 53.338 mm in 30..120 mm "Top end to lock hole"
+  param pin_at = 53.338 mm in 30..120 mm "Lower end to lock hole"
+  param top_hole = 8.1 mm in 8..10 mm "Top lock hole"
+  param end_hole = 8.1 mm in 8..10 mm "Lower lock hole"
+  param overlap = 106.7 mm in 80..400 mm "Overlap with the next tube"
+
+  // Drawn from its top end, running along +Z
+  sketch section on xy { ring = circle(d: od) - circle(d: od - 2 * wall) }
+  tube = extrude(section, length)
+  // why: a length of the thick-walled tube is glued inside, since the leg bends most here, right at the lock hole.
+  // It stops the lowest tube from sliding right in, so that one packs separately.
+  sketch liner_plan on xy { ring = circle(d: od - wall) - circle(d: 1.5 inch - 2 * liner_wall) }
+  liner_tube = extrude(liner_plan, liner)
+  // Its lower end is bevelled inside, so the stiffness fades out and the lowest tube slides in
+  bevel = chamfer(edges(liner_tube.end, liner_tube.sides, near: [1.5 inch / 2 - liner_wall, 0, liner]), [3.1 mm, 55 mm], along: liner_tube.end)
+
+  // why: beside the dip bars the lock pin is thicker, and sits nearer the top of the thinner tube, where that bends less
+  // The lock holes go through both walls, on the side that bends least under a dip
+  frame top_side = place(origin: [od / 2, 0, top_pin], z: [1, 0, 0], x: [0, 1, 0])
+  top_lock = hole(top_side, at: [0, 0], d: top_hole)
+  frame end_side = place(origin: [od / 2, 0, length - pin_at], z: [1, 0, 0], x: [0, 1, 0])
+  end_lock = hole(end_side, at: [0, 0], d: end_hole)
+
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame next = place(origin: [0, 0, length - overlap], z: [0, 0, 1], x: [1, 0, 0])
+  frame end = place(origin: [0, 0, length], z: [0, 0, 1], x: [1, 0, 0])
+  frame lock_axis = place(origin: [0, 0, length - pin_at], z: [1, 0, 0], x: [0, 0, 1])
+  frame lock = place(origin: [od / 2, 0, length - pin_at], z: [1, 0, 0], x: [0, 0, 1])
+}

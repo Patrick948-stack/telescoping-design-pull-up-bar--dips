@@ -1,0 +1,12 @@
+partdown 3
+part "Double spring button" {
+  material "304 stainless"
+  color "#e8641b"
+  bought
+  designation "Double-ended snap button, 10 mm, {span:mm} over the tips"
+  param span = 56 mm in 30..70 mm "Over the tips"
+  sketch plan on yz(-span / 2) { disc = circle(d: 10 mm) }
+  rod = extrude(plan, span)
+  tips = fillet(edges(rod.left + rod.right), 1.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

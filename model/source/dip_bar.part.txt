@@ -1,0 +1,15 @@
+partdown 3
+part "Dip bar" {
+  material "6061-T6"
+  color "#c9cdd2"
+  made by saw then drill then grind
+  param length = 674 mm in 500..720 mm "Length"
+  param od = 1.5 inch "Diameter"
+  param wall = 0.125 inch in 1.5..5 mm "Wall"
+  sketch plan on xz { ring = circle(d: od) - circle(d: od - 2 * wall) }
+  tube = extrude(plan, length, both: true)
+  bores = hole(place(origin: [0, 0, 40.0000 mm], z: [0, 0, 1.0000000]), at: [[0, 311 mm], [0, -311 mm]], d: 14.1 mm)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1.0000000], x: [1.0000000, 0, 0])
+  frame end_a = place(origin: [0, -337.0000 mm, 0], z: [0, -1.0000000, 0], x: [1.0000000, 0, 0])
+  frame end_b = place(origin: [0, 337.0000 mm, 0], z: [0, 1.0000000, 0], x: [-1.0000000, 0, 0])
+}

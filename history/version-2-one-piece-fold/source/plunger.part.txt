@@ -1,0 +1,16 @@
+partdown 3
+part "Spring lock pin" {
+  material "304 stainless"
+  color "#e8641b"
+  bought
+  designation "Spring plunger, 10 mm pin {pin:mm} long, pull knob"
+  param pin = 10 mm in 5..60 mm "Pin length"
+  sketch pin_plan on xy(-pin) { disc = circle(d: 10 mm) }
+  shank = extrude(pin_plan, pin)
+  sketch body_plan on xy { disc = circle(d: 17 mm) }
+  body = extrude(body_plan, 5 mm)
+  sketch knob_plan on xy(5 mm) { disc = circle(d: 14 mm) }
+  knob = extrude(knob_plan, 7 mm)
+  rim = fillet(edges(knob.top, knob.sides), 2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

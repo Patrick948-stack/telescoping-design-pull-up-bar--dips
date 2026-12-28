@@ -1,0 +1,14 @@
+partdown 3
+part "Pull-knob spring plunger" {
+  material "304 stainless"
+  color "#e8641b"
+  bought
+  designation "Indexing plunger, 10 mm pin {pin:mm} long, pull knob, stem painted red"
+  param pin = 22 mm in 5..60 mm "Pin length"
+  sketch pin_plan on xy(-pin) { disc = circle(d: 10 mm) }
+  shank = extrude(pin_plan, pin)
+  sketch knob_plan on xy { disc = circle(d: 16 mm) }
+  knob = extrude(knob_plan, 11 mm)
+  rim = fillet(edges(knob.top, knob.sides), 2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1.000000], x: [1.000000, 0, 0])
+}

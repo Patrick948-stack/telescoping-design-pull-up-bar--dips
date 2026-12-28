@@ -1,0 +1,57 @@
+partdown 3
+part "Dip bar yoke" {
+  material "6061-T6"
+  color "#e8641b"
+  made by machine then drill then coat
+  or made by print(process: "SLM"), material "AlSi10Mg" (density: 2670 kg/m3), warning "Printed aluminium is weaker than 6061-T6 and needs its own strength check"
+
+  param leg_d = 1.875 inch in 1.25..2 inch "Leg sleeve"
+  param cheek = 6 mm in 5..10 mm "Cheek thickness"
+  param slope = 27.600 deg in 15..30 deg "Leg angle in the frame's plane"
+  param offset = 50 mm in 50..130 mm "Leg to dip bar, sideways"
+  param tail = 65 mm in 40..90 mm "Dip bar to the leg joint below it"
+  param reach = 80 mm in 40..100 mm "Dip bar to the top of the cheeks"
+  param shoulder = 42 mm in 35..50 mm "Leg axis to the end of the bar"
+  param spigot_l = 48 mm in 35..60 mm "Spigot in the bar"
+
+  // Origin on the leg axis. X points along the bar to the middle, Z up in the frame's plane, Y inward.
+  // why: the bar stands inward of the leg, so that the legs stay clear of head and shoulders.
+  // The tall cheeks take the twist this puts on the leg, and the joint's own pin holds them on.
+  sketch cheek_plan on xz { cheeks = slot(from: [-tail * sin(slope), -tail * cos(slope)], to: [reach * sin(slope), reach * cos(slope)], width: 34 mm) }
+  cheeks = extrude(cheek_plan, leg_d + 2 * cheek + 0.8 mm, both: true)
+  // Closes the cheeks on the bar's side, so they can't spread
+  sketch bridge_plan on xz { bridge = polygon([[8 mm, -20 mm], [34 mm, -20 mm], [38 mm, 20 mm], [18 mm, 20 mm]], corner: 3 mm) }
+  bridge = extrude(bridge_plan, leg_d + 2 * cheek + 0.8 mm, both: true)
+
+  // Arm across to the dip bar
+  sketch arm_plan on xz { arm = rect(24 mm, 36 mm, center: [24 mm, 0], corner: 5 mm) }
+  arm = extrude(arm_plan, offset, down: true)
+  // Boss that the bar pushes against
+  frame boss_start = place(origin: [12 mm, offset, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch boss_plan on boss_start { disc = circle(d: 40 mm) }
+  boss = extrude(boss_plan, shoulder - 12 mm)
+
+  // Slot that straddles the leg, and leans with it
+  frame leg_axis = place(origin: [0, 0, 0], z: [sin(slope), 0, cos(slope)], x: [0, 1, 0])
+  sketch slot_plan on leg_axis { gap = slot(from: [0, 0], to: [0, 60 mm], width: leg_d + 0.8 mm) }
+  gap = cut(slot_plan)
+
+  // Fixed in the end of the dip bar
+  sketch spigot_plan on boss.end at [0, offset, 0] { disc = circle(d: 31.6 mm) }
+  spigot = extrude(spigot_plan, spigot_l)
+  lead_in = chamfer(edges(spigot.end), 1.5 mm)
+  // Bored out from the bar end to save weight
+  sketch core_plan on spigot.end at [0, offset, 0] { disc = circle(d: 20 mm) }
+  core = cut(core_plan, depth: spigot_l + 10 mm)
+  sketch rivet_plan on xz(-offset) { holes = repeat(circle(d: 5 mm), at: [[shoulder + 15 mm, 0], [shoulder + 35 mm, 0]]) }
+  rivet_holes = cut(rivet_plan, 50 mm, both: true)
+
+  // The leg joint's own pin goes through here
+  frame pin_side = place(origin: [-tail * sin(slope), -(leg_d + 2 * cheek + 0.8 mm) / 2, -tail * cos(slope)], z: [0, -1, 0], x: [0, 0, 1])
+  pin_hole = hole(pin_side, at: [0, 0], d: 9.7 mm, depth: leg_d + 2 * cheek + 1.2 mm)
+
+  frame bar = place(origin: [shoulder, offset, 0], z: [1, 0, 0], x: [0, 0, 1])
+  // One for each hand: its mirror image fits the other two legs
+  frame hub_a = place(origin: [-tail * sin(slope), 0, -tail * cos(slope)], z: [0, -1, 0], x: [-sin(slope), 0, -cos(slope)])
+  frame pin_a = place(origin: [-tail * sin(slope), -(leg_d + 2 * cheek + 0.8 mm) / 2, -tail * cos(slope)], z: [0, -1, 0], x: [-sin(slope), 0, -cos(slope)])
+}

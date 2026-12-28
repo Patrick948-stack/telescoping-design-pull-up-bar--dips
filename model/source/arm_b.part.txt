@@ -1,0 +1,33 @@
+partdown 3
+part "Swing-out dip arm" {
+  material "6061-T6"
+  color "#e8641b"
+  made by machine
+  param length = 399.6418 mm in 300..500 mm "Pivot to the dip bar"
+  // Milled from one bar, with no welds, so its strength doesn't hang on a heat treatment
+  sketch body_plan on xz { body = circle(d: 28 mm) + rect(length - 6 mm, 22 mm, center: [length / 2 - 3 mm, -1 mm]) }
+  body = extrude(body_plan, 20 mm, both: true)
+  // This boss carries the sling bolt
+  sketch boss_plan on place(origin: [length - 44 mm, 19 mm, 0], z: [0, -1, 0], x: [1, 0, 0]) { boss = circle(d: 26 mm) }
+  boss = extrude(boss_plan, 38 mm)
+  // This block stands level in use, and the dip bar's peg drops in its bore
+  sketch block_plan on place(origin: [399.2286 mm, 2.1867 mm, -14.8340 mm], z: [0.0275479, -0.1457771, 0.9889339], x: [-0.7862974, 0.6077069, 0.1114842]) { block = rect(34 mm, 34 mm, corner: 5 mm) }
+  block = extrude(block_plan, 30 mm)
+  sketch peg_plan on place(origin: [400.0550 mm, -2.1867 mm, 14.8340 mm], z: [0.0275479, -0.1457771, 0.9889339], x: [-0.7862974, 0.6077069, 0.1114842]) { bore = circle(d: 14.2 mm) }
+  peg_bore = cut(peg_plan, depth: 40 mm)
+  sketch lock_plan on place(origin: [389.1488 mm, -13.2713 mm, -1.6640 mm], z: [-0.6172338, -0.7806673, -0.0978831], x: [-0.7862974, 0.6077069, 0.1114842]) { bore = circle(d: 5.2 mm) }
+  lock_bore = cut(lock_plan, depth: 14 mm)
+  sketch taps_plan on place(origin: [389.1488 mm, -13.2713 mm, -1.6640 mm], z: [-0.6172338, -0.7806673, -0.0978831], x: [-0.7862974, 0.6077069, 0.1114842]) {
+    tap_1 = circle(d: 3.3 mm, center: [-10.5 mm, 0])
+    tap_2 = circle(d: 3.3 mm, center: [10.5 mm, 0])
+  }
+  lock_taps = cut(taps_plan, depth: 8 mm)
+  // Room for the lock's flange
+  sketch room_plan on place(origin: [364.4595 mm, -44.4980 mm, -5.5793 mm], z: [-0.6172338, -0.7806673, -0.0978831], x: [-0.7862974, 0.6077069, 0.1114842]) { room = rect(37 mm, 17 mm, corner: 7 mm) }
+  lock_room = cut(room_plan, depth: 40 mm)
+  sling_bore = hole(place(origin: [length - 44 mm, 40 mm, 0], z: [0, 1, 0]), at: [0, 0], d: 10.1 mm)
+  pivot_bore = hole(place(origin: [0, 40.0000 mm, 0], z: [0, 1.0000000, 0]), at: [0, 0], d: 10.1 mm)
+  frame pivot = place(origin: [0, 0, 0], z: [0, 1.0000000, 0], x: [1.0000000, 0, 0])
+  frame sling = place(origin: [length - 44 mm, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame lock = place(origin: [389.1488 mm, -13.2713 mm, -1.6640 mm], z: [-0.6172338, -0.7806673, -0.0978831], x: [-0.7862974, 0.6077069, 0.1114842])
+}

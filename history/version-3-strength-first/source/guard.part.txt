@@ -1,0 +1,11 @@
+partdown 3
+part "Hand stop" {
+  material "7075-T6"
+  color "#e8641b"
+  made by turn
+  // why: it keeps a wide grip off the hub and its latch tabs
+  sketch plan on xy(-6 mm) { ring = circle(d: 54 mm) - circle(d: 38.15 mm) }
+  ring = extrude(plan, 6 mm)
+  rims = fillet(edges(ring.top + ring.bottom, ring.sides), 1.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1.000000], x: [1.000000, 0, 0])
+}

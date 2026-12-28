@@ -1,0 +1,31 @@
+partdown 3
+part "Bar splice" {
+  material "7075-T6"
+  color "#8d949b"
+  made by turn then drill
+  or made by turn then drill, material "1018 steel"
+
+  param d = 31.6 mm in 31.4..31.7 mm "Diameter"
+  param length = 210 mm in 160..240 mm "Length"
+  param bore = 21 mm in 0..22 mm "Bore"
+  param button_at = 25 mm in 18..35 mm "Joint to snap button"
+
+  // Centred on the joint, along X. A snap button holds each half on.
+  sketch section on yz { ring = circle(d: d) - circle(d: bore) }
+  rod = extrude(section, length, both: true)
+  lead_in = chamfer(edges(rod.start + rod.end, rod.sides), 1.5 mm)
+  frame button_side = place(origin: [button_at, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  button_hole = hole(button_side, at: [0, 0], d: 8.1 mm, depth: 2 mm)
+  frame button_back = place(origin: [-button_at, 0, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  back_hole = hole(button_back, at: [0, 0], d: 8.1 mm, depth: 2 mm)
+
+  frame up = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  param wide_at = 360 mm in 250..420 mm "Head position for pull-ups"
+  // Where the heads stand on the bar for pull-ups
+  frame left_stop = place(origin: [-wide_at, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame right_stop = place(origin: [wide_at, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
+  frame middle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame middle_back = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
+  frame button = place(origin: [button_at, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame button_2 = place(origin: [-button_at, 0, 0], z: [0, 1, 0], x: [-1, 0, 0])
+}

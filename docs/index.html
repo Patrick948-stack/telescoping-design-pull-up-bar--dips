@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Folding station 3D viewer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{height:100%;margin:0}body{font:16px/1.4 system-ui,sans-serif;color:#17191b;background:#e6e8e9;overflow:hidden}
+canvas{display:block;touch-action:none}.top{position:fixed;left:16px;top:14px;max-width:min(440px,calc(100% - 32px));pointer-events:none}h1{font-size:22px;margin:0 0 4px}p{margin:0;font-size:15px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fffffff0}
+button{font:600 16px system-ui,sans-serif;min-height:44px;padding:0 16px;border:1px solid #17191b;background:#fff;color:#17191b;cursor:pointer}#go{background:#e8590c;border-color:#e8590c;min-width:104px}:focus-visible{outline:3px solid #17191b;outline-offset:2px}
+input{flex:1 1 180px;height:44px;accent-color:#e8590c}
+</style></head><body>
+<div class="top"><h1>Folding pull-up and dip station</h1><p id="msg">Drag to turn, scroll or pinch to zoom.</p></div>
+<div class="bar"><button id="go">Fold</button><input id="s" type="range" min="0" max="1000" value="1000" aria-label="Folded to set up"><button data-v="iso">Angle</button><button data-v="front">Front</button><button data-v="side">Side</button><button data-v="top">Top</button></div>
+<script src="three.min.js"></script><script src="OrbitControls.js"></script><script src="model.js"></script>
+<script>
+{const D=window.STATION,$=i=>document.getElementById(i),q=new URLSearchParams(location.search),shot=q.has('shot');
+if(shot)document.querySelectorAll('.top,.bar').forEach(e=>e.remove());
+const b64=(s,T)=>new T(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:shot}),S=new THREE.Scene();S.background=new THREE.Color(shot?0xf4f5f5:0xe6e8e9);
+R.outputEncoding=THREE.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;document.body.prepend(R.domElement);
+const C=new THREE.PerspectiveCamera(32,1,10,30000);C.up.set(0,0,1);
+S.add(new THREE.HemisphereLight(0xffffff,0x9aa0a4,.75));const L=new THREE.DirectionalLight(0xffffff,.75);L.position.set(-2200,-3000,5200);L.castShadow=true;L.shadow.mapSize.set(2048,2048);Object.assign(L.shadow.camera,{left:-1900,right:1900,top:2300,bottom:-1900,near:500,far:12000});L.shadow.bias=-.0006;S.add(L);
+const g=new THREE.Mesh(new THREE.CircleGeometry(6000,64),new THREE.ShadowMaterial({opacity:.22}));g.receiveShadow=true;S.add(g);
+const G=D.shapes.map(s=>{const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.BufferAttribute(b64(s.p,Float32Array),3));o.setAttribute('normal',new THREE.BufferAttribute(b64(s.n,Float32Array),3));o.setIndex(new THREE.BufferAttribute(b64(s.i,Uint32Array),1));return o}),E=G.map(o=>new THREE.EdgesGeometry(o,35)),em=new THREE.LineBasicMaterial({color:0x17191b,transparent:true,opacity:.45}),mats={};
+const M=D.bodies.map(b=>{const m=new THREE.Mesh(G[b.s],mats[b.c]||(mats[b.c]=new THREE.MeshStandardMaterial({color:new THREE.Color(b.c).convertSRGBToLinear(),roughness:.55,metalness:.15})));m.castShadow=m.receiveShadow=true;m.add(new THREE.LineSegments(E[b.s],em));S.add(m);return m});
+const pa=new THREE.Vector3,pb=new THREE.Vector3,qa=new THREE.Quaternion,qb=new THREE.Quaternion,box=new THREE.Vector3;
+let t=q.has('t')?+q.get('t'):1;
+const pose=()=>{let i=0;while(i<D.t.length-2&&t>D.t[i+1])i++;const f=(t-D.t[i])/(D.t[i+1]-D.t[i]),A=D.k[i],B=D.k[i+1];M.forEach((m,j)=>{const o=j*7;pa.fromArray(A,o);pb.fromArray(B,o);qa.fromArray(A,o+3);qb.fromArray(B,o+3);m.position.lerpVectors(pa,pb,f);m.quaternion.copy(qa).slerp(qb,f);m.visible=!D.bodies[j].soft||t<.015||t>.995})};
+const O=new THREE.OrbitControls(C,R.domElement);O.maxPolarAngle=Math.PI*.52;O.minDistance=350;O.maxDistance=9000;
+const V={iso:[-.62,-1,.42],front:[0,-1,.04],side:[1,0,.04],top:[0,-.001,1]};
+const view=(v,big)=>{const z=big?960:250,d=(big?5900:1700)*Math.max(1,1.05/C.aspect);O.target.set(0,0,z*(v==='top'?.6:1));C.position.set(...V[v]).normalize().multiplyScalar(d).add(O.target);O.update()};
+const size=()=>{R.setPixelRatio(Math.min(devicePixelRatio,2));const bar=document.querySelector('.bar'),H=innerHeight-(bar?bar.offsetHeight:0);R.setSize(innerWidth,H);C.aspect=innerWidth/H;C.updateProjectionMatrix()};
+size();pose();view(q.get('v')||'iso',t>.5);let dirty=1;addEventListener('resize',()=>{size();dirty=1});O.addEventListener('change',()=>dirty=1);
+window.shot=(a,cam,tar)=>{t=a;pose();if(cam){O.target.set(...tar);C.position.set(...cam);C.lookAt(O.target)}R.render(S,C);return R.domElement.toDataURL('image/png')};
+if(!shot){let to=null,last=0;const lab=()=>{$('go').textContent=(to??t)>.5?'Fold':'Unfold';$('s').value=t*1000};
+$('go').onclick=()=>{to=(to??t)>.5?0:1;last=0;lab()};$('s').oninput=e=>{to=null;t=e.target.value/1000;pose();dirty=1;$('go').textContent=t>.5?'Fold':'Unfold'};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v,t>.5));
+const loop=n=>{if(to!==null){const d=last?(n-last)/7000:0;last=n;t=to>t?Math.min(to,t+d):Math.max(to,t-d);pose();dirty=1;if(t===to)to=null;lab()}if(dirty){dirty=0;R.render(S,C)}requestAnimationFrame(loop)};requestAnimationFrame(loop)}}
+</script></body></html>

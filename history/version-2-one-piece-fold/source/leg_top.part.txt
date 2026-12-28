@@ -1,0 +1,19 @@
+partdown 3
+part "Leg, top tube" {
+  material "6061-T6"
+  color "#c9cdd2"
+  made by saw then drill
+  param length = 506 mm in 300..600 mm "Tube length"
+  let od = 1.25 inch
+  sketch tube_plan on xy { outline = rect(od, od, corner: 1.5 mm) - rect(1 inch, 1 inch) }
+  tube = extrude(tube_plan, length)
+  // A solid plug fills the end that carries the pivot or the foot
+  sketch plug_plan on xy(length - 60 mm) { plug = rect(1.02 inch, 1.02 inch) }
+  plug = extrude(plug_plan, 60 mm)
+  button_hole = hole(place(origin: [0, 30 mm, 40 mm], z: [0, 1, 0]), at: [0, 0], d: 10.2 mm)
+  pivot_bore = hole(place(origin: [30 mm, 0, 490 mm], z: [1, 0, 0]), at: [0, 0], d: 12.1 mm)
+  frame start = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hang = place(origin: [0, 0, 490 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame end = place(origin: [0, 0, length], z: [0, 0, 1], x: [1, 0, 0])
+  frame button = place(origin: [0, 0, 40 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

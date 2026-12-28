@@ -1,0 +1,25 @@
+partdown 3
+part "Floor bar bushing" {
+  material "6061-T6"
+  color "#c9cdd1"
+  made by turn then drill then glue
+  or made by turn then drill then glue, material "360 brass"
+
+  param od = 35 mm in 34..35.1 mm "Fits in the 1-1/2 inch tube"
+  param bore = 28.8 mm in 28.7..29 mm "Fits the foot"
+  param length = 74 mm in 50..90 mm "Length"
+  param button_at = 42.8 mm in 30..60 mm "End to snap button"
+
+  // Fills the large end of the floor bar, so both feet are alike
+  sketch section on xy { ring = circle(d: od) - circle(d: bore) }
+  sleeve = extrude(section, length)
+  frame side = place(origin: [0, 0, button_at], z: [1, 0, 0], x: [0, 1, 0])
+  button_hole = hole(side, at: [0, 0], d: 8.1 mm, depth: 2 mm)
+  // why: a screw holds it even when the floor bar is packed and the foot's button is out
+  param screw_at = 14 mm in 10..25 mm "End to set screw"
+  frame screw_side = place(origin: [0, 0, screw_at], z: [-1, 0, 0], x: [0, 1, 0])
+  screw_hole = hole(screw_side, at: [0, 0], thread: "M4", depth: 2 mm)
+
+  frame screw = place(origin: [0, 0, screw_at], z: [-1, 0, 0], x: [0, 1, 0])
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

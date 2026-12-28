@@ -1,0 +1,54 @@
+partdown 3
+part "Front foot" {
+  material "6061-T6"
+  color "#e8641b"
+  made by machine then drill then coat
+  or made by print(process: "SLM"), material "AlSi10Mg" (density: 2670 kg/m3), warning "Printed aluminium is weaker than 6061-T6 and needs its own strength check"
+
+  param lean: ratio = 0.18 in 0.1..0.25 "Sideways lean of the legs"
+  param splay: ratio = 0.53118 in 0.3..0.6 "Front-to-back splay of the legs"
+  param rise = 134.26 mm in 50..140 mm "Floor to tube end, along the leg"
+  param base_d = 76 mm in 60..110 mm "Base diameter"
+  param pad = 10 mm in 6..14 mm "Rubber pad under it"
+  param spigot_l = 75 mm in 60..90 mm "Spigot length"
+  param button_at = 53.35 mm in 30..60 mm "Shoulder to snap button"
+  let len = sqrt(1 + lean * lean + splay * splay)
+
+  // Origin on the floor, right under the push of the leg
+  sketch base_plan on xy(pad) { disc = circle(d: base_d) }
+  base = extrude(base_plan, 9 mm)
+
+  // Tab for the floor strap, which stops the feet from spreading
+  sketch tab_plan on xy(pad) { tab = rect(44 mm, 70 mm, center: [0, -33 mm], corner: 5 mm) }
+  tab = extrude(tab_plan, 8 mm)
+
+  // Second tab, for the strap between the two front feet
+  sketch tie_tab_plan on xy(pad) { tab = rect(70 mm, 44 mm, center: [33 mm, 0], corner: 5 mm) }
+  tie_tab = extrude(tie_tab_plan, 8 mm)
+
+  // Shoulder that the leg tube pushes against
+  frame leg_up = place(origin: [lean * rise / len, -splay * rise / len, rise / len], z: [lean, -splay, 1], x: [1, 0, -lean])
+  sketch neck_plan on leg_up { disc = circle(d: 42 mm) }
+  neck = extrude(neck_plan, rise - 24 mm, down: true)
+  // Spigot inside the lowest leg tube
+  sketch spigot_plan on neck.start { disc = circle(d: 31.6 mm) }
+  spigot = extrude(spigot_plan, spigot_l)
+  lead_in = chamfer(edges(spigot.end), 2 mm)
+  sketch core_plan on spigot.end { disc = circle(d: 23 mm) }
+  core = cut(core_plan, depth: spigot_l + rise - 45 mm)
+
+  sketch slot_plan on tab.top { slot = rect(28 mm, 6 mm, center: [0, -58 mm], corner: 2 mm) }
+  slot = cut(slot_plan)
+  sketch tie_slot_plan on xy(pad) { slot = rect(6 mm, 28 mm, center: [58 mm, 0], corner: 2 mm) }
+  tie_slot = cut(tie_slot_plan)
+
+  // Snap button on the outer side
+  frame button_mid = place(origin: [lean * (rise + button_at) / len, -splay * (rise + button_at) / len, (rise + button_at) / len], z: [-1, 0, lean], x: [0, 1, 0])
+  button_hole = hole(button_mid, at: [0, 0], d: 8.1 mm, depth: 2 mm)
+
+  frame leg = place(origin: [lean * rise / len, -splay * rise / len, rise / len], z: [-lean, splay, -1], x: [-1, 0, lean])
+  frame snap = place(origin: [lean * (rise + button_at) / len, -splay * (rise + button_at) / len, (rise + button_at) / len], z: [-1, 0, lean], x: [0, 1, 0])
+  frame sole = place(origin: [0, 0, pad], z: [0, 0, -1], x: [1, 0, 0])
+  frame tie = place(origin: [68 mm, 0, pad + 4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame strap = place(origin: [0, -68 mm, pad + 4 mm], z: [0, 0, 1], x: [0, -1, 0])
+}

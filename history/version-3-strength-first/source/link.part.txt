@@ -1,0 +1,12 @@
+partdown 3
+part "Bar centre link" {
+  material "4130 steel" (density: 7850 kg/m3, modulus: 205 GPa, yield: 435 MPa)
+  color "#8f969d"
+  made by machine
+  param pitch = 60 mm in 46..70 mm "Between its pins"
+  sketch plan on xz { plate = slot(from: [-pitch / 2, 0], to: [pitch / 2, 0], width: 26 mm) - circle(d: 10.1 mm, center: [-pitch / 2, 0]) - circle(d: 10.1 mm, center: [pitch / 2, 0]) }
+  plate = extrude(plan, 14 mm, both: true)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1.000000], x: [1.000000, 0, 0])
+  frame right = place(origin: [pitch / 2, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame left = place(origin: [-pitch / 2, 0, 0], z: [0, 1, 0], x: [-1, 0, 0])
+}

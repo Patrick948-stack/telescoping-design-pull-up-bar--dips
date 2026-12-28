@@ -1,0 +1,26 @@
+partdown 3
+part "Bar end stop" {
+  material "6061-T6"
+  color "#e8641b"
+  made by turn then drill then coat
+  or made by turn then drill, material "Acetal", warning "Plastic can chip where the head knocks it"
+
+  param flange_d = 50 mm in 46..54 mm "Flange, wider than the head's bore"
+  param flange_t = 6 mm in 5..8 mm "Flange thickness"
+  param plug_d = 31.6 mm in 31.4..31.7 mm "Plug in the bar"
+  param plug_l = 16 mm in 14..20 mm "Plug length"
+  param pin_at = 8 mm in 6..10 mm "Bar end to stop pin"
+
+  // why: with the bar pins out, a head could slide off the end of the bar and the frame would fall over
+  sketch flange_plan on xy { disc = circle(d: flange_d) }
+  flange = extrude(flange_plan, flange_t)
+  soft = fillet(edges(flange.end), 3 mm)
+  sketch plug_plan on flange.bottom { disc = circle(d: plug_d) }
+  plug = extrude(plug_plan, plug_l)
+  sketch hollow_plan on plug.end { disc = circle(d: 18 mm) }
+  hollow = cut(hollow_plan, depth: plug_l)
+  // One spring pin holds it in for good, flush so that the head reaches the flange
+  sketch pin_plan on xz { hole = circle(d: 5 mm, center: [0, -pin_at]) }
+  pin_hole = cut(pin_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

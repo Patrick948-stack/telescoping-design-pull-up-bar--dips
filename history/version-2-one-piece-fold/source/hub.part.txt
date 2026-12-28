@@ -1,0 +1,35 @@
+partdown 3
+part "Shoulder hub" {
+  material "7075-T6"
+  color "#e8641b"
+  made by machine
+  or made by cast as "Sand casting", material "A356-T6"
+  param slot = 32.4 mm in 32..36 mm "Slot for the leg"
+  param cheek = 14 mm in 8..16 mm "Cheek thickness"
+  param half_pitch = 88.8 mm "Leg pivots, from the middle"
+  let hx = slot / 2 + cheek
+  // Two cheeks hold both legs, joined over the top. The gap below lets the folded feet tuck in.
+  sketch side_plan on yz {
+    face = rect(225.6 mm, 25 mm, center: [0, 7.5 mm], corner: [5 mm, 5 mm, 12 mm, 12 mm]) + rect(54 mm, 55 mm, center: [half_pitch - 3 mm, -7.5 mm], corner: 10 mm) + rect(54 mm, 55 mm, center: [3 mm - half_pitch, -7.5 mm], corner: 10 mm)
+  }
+  body = extrude(side_plan, 2 * hx, both: true)
+  // Each leg turns in an open slot. The slot's inner wall is the stop when the leg is fully open.
+  sketch slot_plan on xy(60 mm) { front = rect(slot, 60 mm, corner: 3 mm, center: [0, -half_pitch + 21.8 mm - 30 mm]) }
+  slot_front = cut(slot_plan, depth: 120 mm)
+  slot_back = mirror(slot_front, across: xz)
+  // The bar folds between these two lugs: it turns on the upper pin, and the spring pin below locks it
+  sketch lug_plan on xz {
+    lugs = polygon([[-hx + 2 mm, 20 mm], [-hx + 2 mm, -5 mm], [-69 mm, -25 mm], [-80.4 mm, -14 mm], [-80.4 mm, 14 mm], [-71 mm, 23.4 mm]], corner: [0, 0, 6 mm, 6 mm, 6 mm, 3 mm])
+  }
+  lugs = extrude(lug_plan, 57.2 mm, both: true)
+  sketch gap_plan on xy(60 mm) { gap = rect(60 mm, 37.2 mm, center: [-hx - 30 mm, 0]) }
+  lug_gap = cut(gap_plan, depth: 120 mm)
+  leg_bores = hole(place(origin: [60 mm, 0, 0], z: [1, 0, 0]), at: [[half_pitch, 0], [-half_pitch, 0]], d: 12.1 mm)
+  bar_bore = hole(place(origin: [-69 mm, 60 mm, 12 mm], z: [0, 1, 0]), at: [0, 0], d: 12.1 mm)
+  lock_bore = hole(place(origin: [-69.83 mm, 60 mm, -13.99 mm], z: [0, 1, 0]), at: [0, 0], d: 10.2 mm)
+  frame bar = place(origin: [-69 mm, 0, 12 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame lock = place(origin: [-69.83 mm, 0, -13.99 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame front = place(origin: [0, -half_pitch, 0], z: [1, 0, 0], x: [0, cos(23.8004 deg), -sin(23.8004 deg)])
+  frame rear = place(origin: [0, half_pitch, 0], z: [-1, 0, 0], x: [0, -cos(23.8004 deg), -sin(23.8004 deg)])
+  frame lock_face = place(origin: [-69.83 mm, -28.6 mm, -13.99 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

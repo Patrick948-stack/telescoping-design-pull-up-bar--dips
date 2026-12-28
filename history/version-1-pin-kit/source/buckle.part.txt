@@ -1,0 +1,17 @@
+partdown 3
+part "Cam buckle" {
+  material "304 stainless"
+  color "#cfd3d6"
+  bought
+  designation "Cam buckle for 25 mm webbing, 250 kg working load"
+  mass 60 g
+
+  // rough: outline only, the cam and its spring are left out
+  sketch side_plan on xz { side = polygon([[-24 mm, -2 mm], [24 mm, -2 mm], [20 mm, 10 mm], [-14 mm, 10 mm]], corner: 1.5 mm) }
+  body = extrude(side_plan, 33 mm, both: true)
+  sketch gap_plan on yz { gap = rect(27 mm, 5 mm, center: [0, 1.5 mm]) }
+  gap = cut(gap_plan)
+  sketch thumb_plan on xz { thumb = polygon([[-4 mm, 8 mm], [22 mm, 11 mm], [22 mm, 14 mm], [-4 mm, 13 mm]], corner: 1 mm) }
+  thumb = extrude(thumb_plan, 26 mm, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

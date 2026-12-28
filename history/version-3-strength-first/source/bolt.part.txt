@@ -1,0 +1,17 @@
+partdown 3
+part "Shoulder bolt with locknut" {
+  material "4140 steel"
+  color "#8f969d"
+  bought
+  designation "Shoulder bolt {d:mm} x {length:mm}, with a prevailing-torque locknut"
+  param d = 10 mm in 5..20 mm "Diameter"
+  param length = 46 mm "Grip"
+  param head = 5 mm in 2..10 mm "Head height"
+  sketch plan on xy(-length / 2) { disc = circle(d: d) }
+  shank = extrude(plan, length)
+  sketch head_plan on xy(length / 2) { disc = circle(d: 1.55 * d) }
+  cap = extrude(head_plan, head)
+  sketch nut_plan on xy(-length / 2) { hex = ngon(6, across: 1.5 * d) }
+  nut = extrude(nut_plan, head, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1.000000], x: [1.000000, 0, 0])
+}

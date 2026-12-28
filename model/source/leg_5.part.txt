@@ -1,0 +1,27 @@
+partdown 3
+part "Leg tube five" {
+  material "6061-T6"
+  color "#c9cdd2"
+  made by saw then drill
+  param length = 610.000 mm in 400..700 mm "Length"
+  param wall = 0.125 inch in 1.5..4 mm "Wall"
+  let od = 1 inch
+  sketch tube_plan on xy { outline = rect(od, od, corner: 1 mm) - rect(od - 2 * wall, od - 2 * wall) }
+  tube = extrude(tube_plan, length)
+  // The lock pins of the tube above drop in here, and only here, so it can't stop short
+  catch_outer = hole(place(origin: [-40.0000 mm, 2.0000 mm, 84.7637 mm], z: [-1.0000000, 0, 0], x: [0, 1.0000000, 0]), at: [0, 0], d: 5.3 mm, depth: 31 mm)
+  catch_side = hole(place(origin: [2.0000 mm, -40.0000 mm, 84.7637 mm], z: [0, -1.0000000, 0], x: [1.0000000, 0, 0]), at: [0, 0], d: 5.3 mm, depth: 31 mm)
+  // Two lower settings for the same two locks. Unused holes stay filled with flush nylon screws, so a lock can only find the open pair
+  low_1_outer = hole(place(origin: [-40.0000 mm, 2.0000 mm, 154.7637 mm], z: [-1.0000000, 0, 0], x: [0, 1.0000000, 0]), at: [0, 0], d: 5.3 mm, depth: 31 mm)
+  low_1_side = hole(place(origin: [2.0000 mm, -40.0000 mm, 154.7637 mm], z: [0, -1.0000000, 0], x: [1.0000000, 0, 0]), at: [0, 0], d: 5.3 mm, depth: 31 mm)
+  frame fill_1_outer = place(origin: [-12.7000 mm, 2.0000 mm, 154.7637 mm], z: [-1.0000000, 0, 0], x: [0, 1.0000000, 0])
+  frame fill_1_side = place(origin: [2.0000 mm, -12.7000 mm, 154.7637 mm], z: [0, -1.0000000, 0], x: [1.0000000, 0, 0])
+  low_2_outer = hole(place(origin: [-40.0000 mm, 2.0000 mm, 224.7637 mm], z: [-1.0000000, 0, 0], x: [0, 1.0000000, 0]), at: [0, 0], d: 5.3 mm, depth: 31 mm)
+  low_2_side = hole(place(origin: [2.0000 mm, -40.0000 mm, 224.7637 mm], z: [0, -1.0000000, 0], x: [1.0000000, 0, 0]), at: [0, 0], d: 5.3 mm, depth: 31 mm)
+  frame fill_2_outer = place(origin: [-12.7000 mm, 2.0000 mm, 224.7637 mm], z: [-1.0000000, 0, 0], x: [0, 1.0000000, 0])
+  frame fill_2_side = place(origin: [2.0000 mm, -12.7000 mm, 224.7637 mm], z: [0, -1.0000000, 0], x: [1.0000000, 0, 0])
+  foot_pin = hole(place(origin: [0, 40 mm, length - 13 mm], z: [0, 1, 0], x: [1, 0, 0]), at: [0, 0], d: 4 mm)
+  frame foot_pin_seat = place(origin: [0, 0, length - 13 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame start = place(origin: [0, 0, 0], z: [0, 0, 1.0000000], x: [1.0000000, 0, 0])
+  frame end = place(origin: [0, 0, length], z: [0, 0, 1], x: [1, 0, 0])
+}

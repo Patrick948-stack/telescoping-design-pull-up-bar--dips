@@ -1,0 +1,20 @@
+partdown 3
+part "Spring lock" {
+  material "Zinc and steel" (density: 7000 kg/m3)
+  color "#33383d"
+  bought
+  designation "Mini indexing plunger, flange mount, 5 mm steel pin {pin:mm} long, such as Ganter GN 822.8-5, red band painted under the knob"
+  mass 27 g
+  param pin = 7 mm in 4..24 mm "Pin below the flange"
+  // rough: from the maker's table, with the knob simplified. The pin springs in by itself. Pull the knob to free it
+  sketch flange_plan on xy { flange = rect(35 mm, 15 mm, corner: 6.5 mm) }
+  flange = extrude(flange_plan, 4 mm)
+  sketch body_plan on xy { body = circle(d: 12 mm) }
+  body = extrude(body_plan, 11 mm)
+  sketch knob_plan on xy(11 mm) { knob = circle(d: 15 mm) }
+  knob = extrude(knob_plan, 15 mm)
+  rim = fillet(edges(knob.top, knob.sides), 2.5 mm)
+  sketch pin_plan on xy { tip = circle(d: 4.9 mm) }
+  tip = extrude(pin_plan, pin, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1.0000000], x: [1.0000000, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Tethered height pin" {
+  material "304 stainless"
+  color "#d3202a"
+  bought
+  designation "Quick-release pin 4 mm x 35 mm grip, with ring and tether"
+  sketch plan on xy(-19 mm) { disc = circle(d: 4 mm) }
+  shank = extrude(plan, 38 mm)
+  sketch head_plan on xy(14 mm) { disc = circle(d: 12 mm) }
+  head = extrude(head_plan, 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1.0000000], x: [1.0000000, 0, 0])
+}

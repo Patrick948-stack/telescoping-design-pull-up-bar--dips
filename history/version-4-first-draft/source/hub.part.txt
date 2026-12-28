@@ -1,0 +1,73 @@
+partdown 3
+part "Hinge hub" {
+  material "4130 steel" (density: 7850 kg/m3, modulus: 205 GPa, yield: 435 MPa)
+  color "#e8641b"
+  made by weld then coat
+  or made by machine, material "7075-T6"
+  // The end plate is welded round the bar. It ties the hinge cheeks together and stops the legs at their full spread
+  sketch end_plan on yz(368 mm) {
+    front = polygon([[-67.066 mm, -79.425 mm], [-120.448 mm, -57.262 mm], [-151.891 mm, -132.994 mm], [-98.509 mm, -155.157 mm]], corner: 6 mm)
+    rear = polygon([[-0.498 mm, -79.425 mm], [52.884 mm, -57.262 mm], [84.326 mm, -132.994 mm], [30.944 mm, -155.157 mm]], corner: 6 mm)
+    front_web = polygon([[-111.704 mm, -73.886 mm], [-79.666 mm, -91.518 mm], [16.971 mm, -16.971 mm], [20.785 mm, -12.000 mm], [23.182 mm, -6.212 mm], [24.000 mm, 0.000 mm], [23.182 mm, 6.212 mm], [20.785 mm, 12.000 mm], [16.971 mm, 16.971 mm], [12.000 mm, 20.785 mm], [6.212 mm, 23.182 mm], [0.000 mm, 24.000 mm], [-6.212 mm, 23.182 mm], [-12.000 mm, 20.785 mm], [-16.971 mm, 16.971 mm]])
+    rear_web = polygon([[-24.000 mm, 0.000 mm], [-23.182 mm, -6.212 mm], [12.102 mm, -91.518 mm], [52.554 mm, -74.723 mm], [23.182 mm, 6.212 mm], [20.785 mm, 12.000 mm], [16.971 mm, 16.971 mm], [12.000 mm, 20.785 mm], [6.212 mm, 23.182 mm], [0.000 mm, 24.000 mm], [-6.212 mm, 23.182 mm], [-12.000 mm, 20.785 mm], [-16.971 mm, 16.971 mm], [-20.785 mm, 12.000 mm], [-23.182 mm, 6.212 mm]])
+    sling_tab = slot(from: [0, 0], to: [-33.782 mm, -46 mm], width: 60 mm)
+    outline = front + rear + front_web + rear_web + sling_tab - circle(d: 38.1 mm)
+  }
+  end = extrude(end_plan, 4 mm)
+  // The inner plate makes the hub a box, so a leg's sideways bending pulls and pushes flat plates instead of bending one
+  sketch inner_plan on yz(305.5 mm) {
+    front_arm = polygon([[-123.522 mm, -59.451 mm], [-66.446 mm, -83.148 mm], [16.971 mm, -16.971 mm], [20.785 mm, -12.000 mm], [23.182 mm, -6.212 mm], [24.000 mm, 0.000 mm], [23.182 mm, 6.212 mm], [20.785 mm, 12.000 mm], [16.971 mm, 16.971 mm], [12.000 mm, 20.785 mm], [6.212 mm, 23.182 mm], [0.000 mm, 24.000 mm], [-6.212 mm, 23.182 mm], [-12.000 mm, 20.785 mm], [-120.762 mm, -52.801 mm]])
+    rear_arm = polygon([[-24.000 mm, 0.000 mm], [-23.182 mm, -6.212 mm], [-3.879 mm, -76.498 mm], [-1.118 mm, -83.148 mm], [55.958 mm, -59.451 mm], [53.197 mm, -52.801 mm], [20.785 mm, 12.000 mm], [16.971 mm, 16.971 mm], [12.000 mm, 20.785 mm], [6.212 mm, 23.182 mm], [0.000 mm, 24.000 mm], [-6.212 mm, 23.182 mm], [-12.000 mm, 20.785 mm], [-16.971 mm, 16.971 mm], [-20.785 mm, 12.000 mm], [-23.182 mm, 6.212 mm]])
+    sling_tab = slot(from: [0, 0], to: [-33.782 mm, -46 mm], width: 60 mm)
+    front_flange_1 = polygon([[-69.745 mm, -78.313 mm], [-60.601 mm, -82.109 mm], [-83.225 mm, -136.600 mm], [-92.368 mm, -132.803 mm]], corner: [0, 0, 3 mm, 0])
+    front_flange_2 = polygon([[-117.770 mm, -58.374 mm], [-126.913 mm, -54.578 mm], [-149.537 mm, -109.068 mm], [-140.393 mm, -112.864 mm]], corner: [0, 0, 3 mm, 0])
+    rear_flange_1 = polygon([[2.180 mm, -78.313 mm], [-6.963 mm, -82.109 mm], [15.660 mm, -136.600 mm], [24.804 mm, -132.803 mm]], corner: [0, 0, 3 mm, 0])
+    rear_flange_2 = polygon([[50.205 mm, -58.374 mm], [59.349 mm, -54.578 mm], [81.972 mm, -109.068 mm], [72.829 mm, -112.864 mm]], corner: [0, 0, 3 mm, 0])
+    outline = front_arm + rear_arm + sling_tab + front_flange_1 + front_flange_2 + rear_flange_1 + rear_flange_2 - circle(d: 38.1 mm)
+  }
+  inner = extrude(inner_plan, 4 mm)
+  sketch front_cheek_1_plan on place(origin: [0, -33.7242 mm, 0.8819 mm], z: [0, -0.9235631, 0.3834466], x: [1.0000000, 0, 0]) { cheek = polygon([[307.000 mm, -86.954 mm], [368.500 mm, -86.954 mm], [368.500 mm, -160.954 mm], [372.500 mm, -182.954 mm], [321.000 mm, -182.954 mm], [307.000 mm, -147.954 mm]], corner: [0, 0, 0, 0, 6 mm, 10 mm]) }
+  front_cheek_1 = extrude(front_cheek_1_plan, 3 mm)
+  sketch front_cheek_2_plan on place(origin: [0, -84.3355 mm, 21.8948 mm], z: [0, -0.9235631, 0.3834466], x: [1.0000000, 0, 0]) { cheek = polygon([[307.000 mm, -86.954 mm], [368.500 mm, -86.954 mm], [368.500 mm, -160.954 mm], [372.500 mm, -182.954 mm], [321.000 mm, -182.954 mm], [307.000 mm, -147.954 mm]], corner: [0, 0, 0, 0, 6 mm, 10 mm]) }
+  front_cheek_2 = extrude(front_cheek_2_plan, 3 mm)
+  sketch front_roof_plan on place(origin: [0, -60.4152 mm, 11.9635 mm], z: [0, -0.9235631, 0.3834466], x: [1.0000000, 0, 0]) { roof = rect(61 mm, 3 mm, center: [337.5 mm, -89.4537 mm]) }
+  front_roof = extrude(front_roof_plan, 54.8 mm, both: true)
+  // This lip lies flat against the open leg and stops it there
+  sketch front_lip_plan on place(origin: [354.7085 mm, -106.1438 mm, -98.1776 mm], z: [0.9651772, 0.1003084, 0.2416012], x: [0.2615969, -0.3700939, -0.8914020]) { lip = rect(20 mm, 57.800 mm, center: [47 mm, 0]) }
+  front_lip = extrude(front_lip_plan, 4 mm)
+  sketch front_boss_1_plan on place(origin: [330.0000 mm, -134.9409 mm, -93.4727 mm], z: [0, -0.9235631, 0.3834466], x: [0.2615969, -0.3700939, -0.8914020]) { boss = circle(d: 23 mm) }
+  front_boss_1 = extrude(front_boss_1_plan, 2.5 mm)
+  sketch front_boss_2_plan on place(origin: [330.0000 mm, -82.4825 mm, -115.2525 mm], z: [0, 0.9235631, -0.3834466], x: [0.2615969, -0.3700939, -0.8914020]) { boss = circle(d: 23 mm) }
+  front_boss_2 = extrude(front_boss_2_plan, 2.5 mm)
+  sketch front_bore_plan on place(origin: [330.0000 mm, -153.8739 mm, -85.6121 mm], z: [0, -0.9235631, 0.3834466], x: [0.2615969, -0.3700939, -0.8914020]) { bore = circle(d: 10.1 mm) }
+  front_bore = cut(front_bore_plan, depth: 97.8 mm)
+  sketch front_lock_plan on place(origin: [340.9871 mm, -169.4179 mm, -123.0510 mm], z: [0, -0.9235631, 0.3834466], x: [0.2615969, -0.3700939, -0.8914020]) { bore = circle(d: 10.3 mm) }
+  front_lock = cut(front_lock_plan, depth: 48.9 mm)
+  sketch rear_cheek_1_plan on place(origin: [0, -23.9061 mm, -23.0451 mm], z: [0, 0.9235631, 0.3834466], x: [1.0000000, 0, 0]) { cheek = polygon([[307.000 mm, 61.046 mm], [368.500 mm, 61.046 mm], [368.500 mm, 135.046 mm], [372.500 mm, 157.046 mm], [321.000 mm, 157.046 mm], [307.000 mm, 122.046 mm]], corner: [0, 0, 0, 0, 6 mm, 10 mm]) }
+  rear_cheek_1 = extrude(rear_cheek_1_plan, 3 mm)
+  sketch rear_cheek_2_plan on place(origin: [0, 26.7051 mm, -2.0323 mm], z: [0, 0.9235631, 0.3834466], x: [1.0000000, 0, 0]) { cheek = polygon([[307.000 mm, 61.046 mm], [368.500 mm, 61.046 mm], [368.500 mm, 135.046 mm], [372.500 mm, 157.046 mm], [321.000 mm, 157.046 mm], [307.000 mm, 122.046 mm]], corner: [0, 0, 0, 0, 6 mm, 10 mm]) }
+  rear_cheek_2 = extrude(rear_cheek_2_plan, 3 mm)
+  sketch rear_roof_plan on place(origin: [0, 2.7848 mm, -11.9635 mm], z: [0, 0.9235631, 0.3834466], x: [1.0000000, 0, 0]) { roof = rect(61 mm, 3 mm, center: [337.5 mm, 63.5463 mm]) }
+  rear_roof = extrude(rear_roof_plan, 54.8 mm, both: true)
+  // This lip lies flat against the open leg and stops it there
+  sketch rear_lip_plan on place(origin: [354.7085 mm, 38.5794 mm, -98.1776 mm], z: [0.9651772, -0.1003084, 0.2416012], x: [0.2615969, 0.3700939, -0.8914020]) { lip = rect(20 mm, 57.800 mm, center: [47 mm, 0]) }
+  rear_lip = extrude(rear_lip_plan, 4 mm)
+  sketch rear_boss_1_plan on place(origin: [330.0000 mm, 14.9181 mm, -115.2525 mm], z: [0, -0.9235631, -0.3834466], x: [0.2615969, 0.3700939, -0.8914020]) { boss = circle(d: 23 mm) }
+  rear_boss_1 = extrude(rear_boss_1_plan, 2.5 mm)
+  sketch rear_boss_2_plan on place(origin: [330.0000 mm, 67.3764 mm, -93.4727 mm], z: [0, 0.9235631, 0.3834466], x: [0.2615969, 0.3700939, -0.8914020]) { boss = circle(d: 23 mm) }
+  rear_boss_2 = extrude(rear_boss_2_plan, 2.5 mm)
+  sketch rear_bore_plan on place(origin: [330.0000 mm, -4.0150 mm, -123.1132 mm], z: [0, -0.9235631, -0.3834466], x: [0.2615969, 0.3700939, -0.8914020]) { bore = circle(d: 10.1 mm) }
+  rear_bore = cut(rear_bore_plan, depth: 97.8 mm)
+  sketch rear_lock_plan on place(origin: [340.9871 mm, 11.5290 mm, -160.5520 mm], z: [0, -0.9235631, -0.3834466], x: [0.2615969, 0.3700939, -0.8914020]) { bore = circle(d: 10.3 mm) }
+  rear_lock = cut(rear_lock_plan, depth: 48.9 mm)
+  sketch sling_ear_1_plan on place(origin: [0, -60.2822 mm, 0], z: [0, 1.0000000, 0], x: [1.0000000, 0, 0]) { ear = rect(60 mm, 24 mm, center: [338.5 mm, 54 mm]) - circle(d: 10.1 mm, center: [350 mm, 54 mm]) }
+  sling_ear_1 = extrude(sling_ear_1_plan, 4 mm)
+  sketch sling_ear_2_plan on place(origin: [0, -11.2822 mm, 0], z: [0, 1.0000000, 0], x: [1.0000000, 0, 0]) { ear = rect(60 mm, 24 mm, center: [338.5 mm, 54 mm]) - circle(d: 10.1 mm, center: [350 mm, 54 mm]) }
+  sling_ear_2 = extrude(sling_ear_2_plan, 4 mm)
+  frame front = place(origin: [330.0000 mm, -108.7117 mm, -104.3626 mm], z: [0, 0.9235631, -0.3834466], x: [0.2615969, -0.3700939, -0.8914020])
+  frame front_lock_seat = place(origin: [340.9871 mm, -150.9466 mm, -130.7199 mm], z: [0, -0.9235631, 0.3834466], x: [0.2615969, -0.3700939, -0.8914020])
+  frame rear = place(origin: [330.0000 mm, 41.1473 mm, -104.3626 mm], z: [0, 0.9235631, 0.3834466], x: [0.2615969, 0.3700939, -0.8914020])
+  frame rear_lock_seat = place(origin: [340.9871 mm, 30.0002 mm, -152.8831 mm], z: [0, -0.9235631, -0.3834466], x: [0.2615969, 0.3700939, -0.8914020])
+  frame bar = place(origin: [0, 0, 0], z: [0, 0, 1.0000000], x: [1.0000000, 0, 0])
+  frame sling = place(origin: [350.0000 mm, -33.7822 mm, -54.0000 mm], z: [0, 1.0000000, 0], x: [1.0000000, 0, 0])
+}

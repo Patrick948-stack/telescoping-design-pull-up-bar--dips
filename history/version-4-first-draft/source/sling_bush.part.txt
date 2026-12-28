@@ -1,0 +1,12 @@
+partdown 3
+part "Sling bush" {
+  material "304 stainless"
+  color "#8f969d"
+  bought
+  designation "Round spacer 16 mm OD x {length:mm} for a {id:mm} bolt"
+  param id = 10 mm "Bolt"
+  param length = 12 mm "Length"
+  sketch plan on xy { ring = circle(d: 16 mm) - circle(d: id + 0.2 mm) }
+  ring = extrude(plan, length)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1.0000000], x: [1.0000000, 0, 0])
+}

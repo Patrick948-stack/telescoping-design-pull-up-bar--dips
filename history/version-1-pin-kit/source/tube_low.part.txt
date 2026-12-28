@@ -1,0 +1,36 @@
+partdown 3
+part "Lowest leg tube" {
+  material "6061-T6"
+  color "#b9bec4"
+  made by saw then drill then grind
+  or made by machine, material "7075-T6"
+
+  param od = 1.5 inch in 1.25..2 inch "Outside diameter"
+  param wall = 0.125 inch in 0.058..0.125 inch "Wall"
+  param length = 545 mm in 400..545 mm "Length"
+  param top_pin = 53.338 mm in 30..120 mm "Top end to lock hole"
+  param pin_at = 53.338 mm in 30..120 mm "Lower end to lock hole"
+  param step = 45 mm in 25..50 mm "Height step"
+  param top_hole = 8.1 mm in 8..10 mm "Top lock hole"
+  // why: thick-walled, since nothing slides inside it and the thin size was too weak at its lock hole
+  param overlap = 106.7 mm in 80..400 mm "Overlap with the next tube"
+
+  // Drawn from its top end, running along +Z
+  sketch section on xy { ring = circle(d: od) - circle(d: od - 2 * wall) }
+  tube = extrude(section, length)
+
+  // The lock holes go through both walls, on the side that bends least under a dip
+  frame top_side = place(origin: [od / 2, 0, top_pin], z: [1, 0, 0], x: [0, 1, 0])
+  top_lock = hole(top_side, at: [0, 0], d: top_hole)
+  frame end_side = place(origin: [od / 2, 0, length - pin_at], z: [1, 0, 0], x: [0, 1, 0])
+  end_lock = hole(end_side, at: [0, 0], d: 8.1 mm)
+
+  // Four more lock holes, each lowers the frame by one step
+  sketch height_plan on yz { holes = repeat(circle(d: top_hole), at: row(from: [0, top_pin + step], to: [0, top_pin + 4 * step], count: 4)) }
+  height_holes = cut(height_plan)
+
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame next = place(origin: [0, 0, length - overlap], z: [0, 0, 1], x: [1, 0, 0])
+  frame end = place(origin: [0, 0, length], z: [0, 0, 1], x: [1, 0, 0])
+  frame lock = place(origin: [od / 2, 0, length - pin_at], z: [1, 0, 0], x: [0, 0, 1])
+}

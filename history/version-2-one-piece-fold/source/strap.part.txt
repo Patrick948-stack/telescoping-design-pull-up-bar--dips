@@ -1,0 +1,14 @@
+partdown 3
+part "Side strap" {
+  material "Polyester webbing" (density: 1300 kg/m3)
+  color "#e8641b"
+  bought
+  designation ""
+  param length = 344 mm "Between folds"
+  param out: count = 1 in -1..1 "Side that the folds stack to"
+  // rough: webbing is soft. It's drawn as flat lengths that fold in a zigzag beside the legs.
+  sketch plan on yz { strip = slot(from: [0, 0], to: [length, 0], width: 25 mm) - circle(d: 8.4 mm) - circle(d: 8.4 mm, center: [length, 0]) }
+  strip = extrude(plan, 1.6 mm, both: true)
+  frame start = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame next = place(origin: [out * 2 mm, length, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

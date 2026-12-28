@@ -1,0 +1,17 @@
+partdown 3
+part "Leg end fitting" {
+  material "7075-T6"
+  color "#5b6670"
+  made by machine
+  // The tongue turns in the hub
+  sketch tongue_plan on yz(-15 mm) { tongue = circle(d: 36 mm) + rect(44 mm, 80.0 mm, center: [0, -40.0 mm]) }
+  tongue = extrude(tongue_plan, 30 mm)
+  sketch plug_plan on xy(-80.0 mm) { plug = rect(41.175 mm, 41.175 mm, corner: 1 mm) - circle(d: 16 mm) }
+  plug = extrude(plug_plan, 44 mm, down: true)
+  pivot_bore = hole(place(origin: [30.0000 mm, 0, 0], z: [1.000000, 0, 0]), at: [0, 0], d: 10.1 mm)
+  // The hub's latch pin drops in here when the leg is open
+  latch_bore = hole(place(origin: [30.0000 mm, 0, -48.0000 mm], z: [1.000000, 0, 0]), at: [0, 0], d: 12.4 mm)
+  rivets = hole(place(origin: [40 mm, 0, -80.0 mm], z: [1, 0, 0], x: [0, 0, 1]), at: [[-14 mm, 9 mm], [-30 mm, -9 mm]], d: 6.5 mm)
+  frame hang = place(origin: [0, 0, 0], z: [1.000000, 0, 0], x: [0, 1.000000, 0])
+  frame seat = place(origin: [0, 0, -80.0000 mm], z: [0, 0, 1.000000], x: [1.000000, 0, 0])
+}

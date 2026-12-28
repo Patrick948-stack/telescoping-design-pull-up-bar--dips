@@ -1,0 +1,13 @@
+partdown 3
+part "Knee plate, lower" {
+  material "7075-T6"
+  color "#e8641b"
+  made by waterjet
+  // Its ear turns on the knee pivot, inside the upper plates
+  sketch plan on yz {
+    plate = round(rect(60 mm, 56 mm, center: [0, 20 mm]) + polygon([[-39.0 mm, 0], [-10 mm, 0], [-10 mm, 34 mm], [-30 mm, 34 mm], [-53.0 mm, 5 mm]]) + circle(d: 30 mm, center: [-39.0 mm, 0]), 0.8 mm)
+    holes = plate - circle(d: 8.1 mm, center: [-18 mm, 34 mm]) - circle(d: 8.1 mm, center: [12 mm, 34 mm]) - circle(d: 12.1 mm, center: [-39.0 mm, 0 mm]) - circle(d: 12.4 mm, center: [17 mm, 10 mm])
+  }
+  plate = extrude(plan, 8.0 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1.000000], x: [1.000000, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Pressed pin" {
+  material "4140 steel"
+  color "#8f969d"
+  bought
+  designation "Dowel pin {d:mm} x {length:mm}"
+  param length = 50 mm "Length"
+  param d = 6 mm "Diameter"
+  sketch plan on xy(-length / 2) { disc = circle(d: d) }
+  shank = extrude(plan, length)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1.0000000], x: [1.0000000, 0, 0])
+}

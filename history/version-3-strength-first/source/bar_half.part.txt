@@ -1,0 +1,27 @@
+partdown 3
+part "Pull-up bar half" {
+  material "4130 steel" (density: 7850 kg/m3, modulus: 205 GPa, yield: 435 MPa)
+  color "#8f969d"
+  made by saw then drill then machine
+  param reach = 350.0 mm in 280..420 mm "Between its two pivots"
+  param od = 1.5 inch "Bar diameter"
+  param wall = 1/4 inch in 2..8 mm "Bar wall"
+  sketch tube_plan on yz(-13 mm) { ring = circle(d: od) - circle(d: od - 2 * wall) }
+  tube = extrude(tube_plan, reach + 65 mm)
+  // The centre link folds into this slot
+  sketch link_slot_plan on xy(60 mm) { room = rect(60 mm, 14.4 mm, center: [-14 mm, 0]) }
+  link_slot = cut(link_slot_plan, depth: 120 mm)
+  link_bore = hole(place(origin: [0, 60.0000 mm, 0], z: [0, 1.000000, 0]), at: [0, 0], d: 10.1 mm)
+  pivot_bore = hole(place(origin: [reach, 60 mm, 0], z: [0, 1, 0]), at: [0, 0], d: 10.1 mm)
+  latch_bore = hole(place(origin: [reach + 40 mm, 60 mm, 0], z: [0, 1, 0]), at: [0, 0], d: 10.4 mm)
+  button_bore = hole(place(origin: [50.0000 mm, 60.0000 mm, 0], z: [0, 1.000000, 0]), at: [0, 0], d: 10.2 mm)
+  frame inner = place(origin: [0, 0, 0], z: [0, -1.000000, 0], x: [1.000000, 0, 0])
+  frame hub = place(origin: [reach, 0, 0], z: [0, -1, 0], x: [0.9898351, 0, 0.1422196])
+  frame rail = place(origin: [-30.0000 mm, 0, 0], z: [1.000000, 0, 0], x: [0, 1.000000, 0])
+  frame button = place(origin: [50.0000 mm, 0, 0], z: [0, 1.000000, 0], x: [1.000000, 0, 0])
+  frame pin = place(origin: [0, 0, 0], z: [0, 1.000000, 0], x: [1.000000, 0, 0])
+  frame core_in = place(origin: [0, 0, 0], z: [0, 0, 1.000000], x: [1.000000, 0, 0])
+  frame core_out = place(origin: [reach, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame tape = place(origin: [57 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame guard = place(origin: [reach - 26 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

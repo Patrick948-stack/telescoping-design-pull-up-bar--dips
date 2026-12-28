@@ -1,0 +1,13 @@
+partdown 3
+part "Flush pin" {
+  material "4140 steel"
+  color "#8f969d"
+  bought
+  designation "Shoulder pin {d:mm} x {length:mm}, retained"
+  param d = 12 mm in 6..20 mm "Diameter"
+  param length = 58.7 mm "Length"
+  sketch plan on xy(-length / 2) { disc = circle(d: d) }
+  shank = extrude(plan, length)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame head_seat = place(origin: [0, 0, length / 2], z: [0, 0, 1], x: [1, 0, 0])
+}
